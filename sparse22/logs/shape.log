@@ -1,0 +1,72 @@
+Assuming the verified four-mesh checkpoint. Energy floors skipped.
+PASS  Delaunay face cuts and separable rim-price bound
+row 264 subgroup 1 bound_floor_16 1852878849624727299 weak [(2, 8)] ban [] count 0 in []
+row 264 subgroup 1 bound_floor_16 1852876285748103341 weak [(0, 2)] ban [] count 0 in []
+row 262 subgroup 1 bound_floor_16 1852878021144958355 weak [(8, 16)] ban [] count 0 in []
+row 264 subgroup 1 bound_floor_16 1852875986038073428 weak [(1, 8)] ban [] count 0 in []
+PASS  Delaunay face cuts and separable rim-price bound
+row 455 bound_floor_16 1852876854970609021 excluded condition None
+PASS row 455, all weak sets, floor 185.2876854970609021
+row 262 subgroup 1 bound_floor_16 1852906084393717374 weak [(8, 9)] ban [] count 0 in []
+row 264 subgroup 1 bound_floor_16 1852904692958324382 weak [(8, 9)] ban [] count 0 in []
+row 264 subgroup 1 bound_floor_16 1852950005673710337 weak [(9, 10)] ban [] count 0 in []
+row 262 subgroup 1 bound_floor_16 1852880966201360620 weak [(16, 18)] ban [] count 0 in []
+row 262 subgroup 1 bound_floor_16 1852889390320598805 weak [(2, 8)] ban [] count 0 in []
+row 262 subgroup 1 bound_floor_16 1852877558289727638 weak [(3, 11)] ban [] count 0 in []
+row 12279 subgroup 1 bound_floor_16 1852881482259137329 weak [(0, 3)] ban [] count 0 in []
+row 262 subgroup 1 bound_floor_16 1852879685272530426 weak [(8, 15)] ban [] count 0 in []
+row 264 subgroup 1 bound_floor_16 1852879773974773797 weak [(9, 16)] ban [] count 0 in []
+row 12279 subgroup 1 bound_floor_16 1852885273580489084 weak [(0, 2)] ban [] count 0 in []
+row 264 bound_floor_16 1852885064403127156 excluded condition ([(6, 7)], 1, 1)
+row 262 bound_floor_16 1853268784369523872 excluded condition ([(18, 21)], 1, 1)
+row 264 subgroup 1 bound_floor_16 1852875628713077090 weak [(0, 3)] ban [(0, 2), (1, 8), (2, 8), (8, 9), (9, 10), (13, 20), (14, 15), (15, 20), (15, 21), (18, 21)] count 0 in []
+row 12279 subgroup 1 bound_floor_16 1852887564751972112 weak [(3, 9)] ban [(0, 2), (0, 3), (4, 5), (4, 12), (14, 15), (15, 20), (16, 21), (17, 21)] count 0 in []
+row 12279 bound_floor_16 1852889279706398367 excluded condition ([(6, 13), (8, 9), (9, 10), (13, 19)], 1, 2)
+row 12279 subgroup 2 bound_floor_16 1852887734324272821 weak [(1, 8), (10, 18)] ban [(0, 2), (0, 3), (3, 9), (4, 5), (4, 12), (5, 13), (9, 16), (13, 20), (14, 15), (15, 20), (16, 21), (17, 21)] count 0 in []
+row 264 bound_floor_16 1852875426402633255 excluded condition ([(3, 11), (11, 19)], 1, 2)
+row 264 bound_floor_16 1852927375432957528 excluded condition ([(3, 9), (19, 21)], 1, 2)
+row 264 bound_floor_16 1853097016910116267 excluded condition ([(0, 6), (6, 13)], 1, 2)
+row 262 bound_floor_16 1852879325364517590 excluded condition None
+row 12279 subgroup 2 bound_floor_16 1852893810190098136 weak [(1, 8), (11, 19)] ban [(0, 2), (0, 3), (3, 9), (4, 5), (4, 12), (5, 13), (9, 16), (13, 20), (14, 15), (15, 20), (16, 21), (17, 21)] count 0 in []
+row 12279 subgroup 2 bound_floor_16 1852880504592343711 weak [(1, 8), (6, 7)] ban [(0, 2), (0, 3), (3, 9), (4, 5), (4, 12), (5, 13), (9, 16), (13, 20), (14, 15), (15, 20), (16, 21), (17, 21)] count 0 in []
+row 262 bound_floor_16 1852877080110669042 excluded condition None
+Four disjoint cells on 56 edges and 32 triangles. All 16 choices verified.
+Template diagonal pairs {(0, 6): (1, 5), (4, 10): (3, 11), (8, 15): (7, 16), (19, 21): (18, 20)}
+Shared across residuals and candidate 56 edges 32 faces
+Changing positions [(0, 6), (1, 8), (4, 10), (8, 15)]
+Start (0,3), then (new,first parent,second parent) [(2, 3, 0), (1, 2, 0), (4, 0, 3), (5, 0, 4), (9, 3, 2), (8, 9, 2), (10, 3, 9), (12, 5, 4), (11, 12, 4), (13, 5, 12), (6, 5, 13), (7, 1, 6), (14, 7, 6), (15, 7, 14), (16, 9, 8), (17, 10, 9), (18, 11, 10), (19, 12, 11), (20, 14, 13), (21, 16, 15)]
+PASS 12279, two six-edge trees and eight isolated vertices
+PASS 12279, orbit counts before any further restrictions [3, 21, 54, 125, 159, 121]
+PASS 12279, conditional orbit counts assuming at most one D insertion [3, 18, 41, 71, 67, 30]
+PASS 12279, conditional orbit counts assuming at most one B and one D [3, 15, 28, 29, 13, 0]
+PASS 58 common competitor edges, 57 with reference, 47 forced common contacts.
+PASS explicit enumeration matches fixed-set counts. 119 weak-set orbits.
+row	eligible	labelled_k1_to_k6	orbits_k1_to_k6	labelled_total	orbit_total
+262	4	0,4,4,0,0,0	0,2,2,0,0,0	8	4
+264	7	7,18,20,8,0,0	4,9,10,4,0,0	53	27
+12279	12	12,54,112,116,52,0	3,15,28,29,13,0	346	88
+PASS  Delaunay face cuts and separable rim-price bound
+row 12279 subgroup 1 bound_floor_16 1852886647387379540 weak [(6, 13)] ban [(0, 2), (0, 3), (1, 8), (3, 9), (4, 5), (4, 12), (5, 13), (6, 7), (8, 9), (9, 10), (9, 16), (10, 18), (11, 19), (13, 19), (13, 20), (14, 15), (15, 20), (16, 21), (17, 21)] count 0 in []
+row 262 subgroup 1 bound_floor_16 1852876832808041343 weak [] ban [(2, 3), (2, 8), (3, 11), (5, 12), (6, 15), (8, 9), (8, 15), (8, 16), (11, 12), (11, 18), (12, 13), (12, 19), (16, 18), (18, 21), (19, 21)] count 1 in [(5, 6), (15, 21)]
+row 262 subgroup 1 bound_floor_16 1852887247320223693 weak [(5, 6), (11, 18)] ban [(2, 3), (2, 8), (3, 11), (5, 12), (6, 15), (8, 9), (8, 15), (8, 16), (11, 12), (12, 13), (12, 19), (15, 21), (16, 18), (18, 21), (19, 21)] count 0 in []
+row 264 subgroup 1 bound_floor_16 1852892841736200118 weak [(3, 9), (3, 11)] ban [(0, 2), (0, 3), (1, 8), (2, 8), (6, 7), (8, 9), (9, 10), (9, 16), (11, 19), (13, 19), (13, 20), (14, 15), (15, 20), (15, 21), (16, 21), (18, 21), (19, 21)] count 0 in []
+row 264 subgroup 1 bound_floor_16 1852902785515001888 weak [(0, 6), (3, 9)] ban [(0, 2), (0, 3), (1, 8), (2, 8), (6, 7), (6, 13), (8, 9), (9, 10), (9, 16), (13, 19), (13, 20), (14, 15), (15, 20), (15, 21), (16, 21), (18, 21), (19, 21)] count 0 in []
+row 12279 subgroup 1 bound_floor_16 1852891837913168566 weak [(1, 8), (6, 13)] ban [(0, 2), (0, 3), (3, 9), (4, 5), (4, 12), (5, 13), (6, 7), (8, 9), (9, 10), (9, 16), (10, 18), (11, 19), (13, 19), (13, 20), (14, 15), (15, 20), (16, 21), (17, 21)] count 0 in []
+row 12279 subgroup 1 bound_floor_16 1852926003379040399 weak [(1, 8), (13, 19)] ban [(0, 2), (0, 3), (3, 9), (4, 5), (4, 12), (5, 13), (6, 7), (6, 13), (8, 9), (9, 10), (9, 16), (10, 18), (11, 19), (13, 20), (14, 15), (15, 20), (16, 21), (17, 21)] count 0 in []
+row 264 subgroup 1 bound_floor_16 1852877542892025359 weak [(0, 6), (11, 19)] ban [(0, 2), (0, 3), (1, 8), (2, 8), (3, 11), (6, 7), (6, 13), (8, 9), (9, 10), (9, 16), (13, 19), (13, 20), (14, 15), (15, 20), (15, 21), (16, 21), (18, 21)] count 0 in []
+row 12279 subgroup 1 bound_floor_16 1852895539368325341 weak [(1, 8), (8, 9)] ban [(0, 2), (0, 3), (3, 9), (4, 5), (4, 12), (5, 13), (6, 7), (6, 13), (9, 10), (9, 16), (10, 18), (11, 19), (13, 19), (13, 20), (14, 15), (15, 20), (16, 21), (17, 21)] count 0 in []
+row 12279 subgroup 1 bound_floor_16 1852923111805562116 weak [(1, 8), (9, 10)] ban [(0, 2), (0, 3), (3, 9), (4, 5), (4, 12), (5, 13), (6, 7), (6, 13), (8, 9), (9, 16), (10, 18), (11, 19), (13, 19), (13, 20), (14, 15), (15, 20), (16, 21), (17, 21)] count 0 in []
+row 262 subgroup 1 bound_floor_16 1852877253492089372 weak [(2, 3), (5, 6), (15, 21)] ban [(2, 8), (3, 11), (5, 12), (6, 15), (8, 9), (8, 15), (8, 16), (11, 12), (11, 18), (12, 13), (12, 19), (16, 18), (18, 21), (19, 21)] count 0 in []
+row 12279 subgroup 1 bound_floor_16 1852886445452991576 weak [(1, 8), (19, 21)] ban [(0, 2), (0, 3), (3, 9), (4, 5), (4, 12), (5, 13), (6, 7), (6, 13), (8, 9), (9, 10), (9, 16), (10, 18), (11, 19), (13, 19), (13, 20), (14, 15), (15, 20), (16, 21), (17, 21)] count 0 in []
+row 12279 subgroup 1 bound_floor_16 1852876561474136275 weak [(1, 8)] ban [(0, 2), (0, 3), (3, 9), (4, 5), (4, 12), (5, 13), (6, 7), (6, 13), (8, 9), (9, 10), (9, 16), (10, 18), (11, 19), (13, 19), (13, 20), (14, 15), (15, 20), (16, 21), (17, 21), (19, 21)] count 0 in []
+row 262 subgroup 1 bound_floor_16 1852885803457996451 weak [(5, 6), (11, 18), (15, 21)] ban [(2, 3), (2, 8), (3, 11), (5, 12), (6, 15), (8, 9), (8, 15), (8, 16), (11, 12), (12, 13), (12, 19), (16, 18), (18, 21), (19, 21)] count 0 in []
+Remaining marking orbits by row {264: 15, 12279: 5}
+PASS 20 orbits. Open mesh IDs 264 12279
+Graphs up to isomorphism 11 by (insertions, degree-four vertices) {(1, 0): 4, (2, 0): 5, (3, 0): 1, (4, 0): 1}
+Marking orbits by (row, insertions) {(264, 1): 4, (264, 2): 6, (264, 3): 4, (264, 4): 1, (12279, 1): 1, (12279, 2): 3, (12279, 3): 1}
+PASS 56 common contacts, 32 triangles, at most four missing candidate edges and one extra.
+PASS four-cell theorem only, 20 marking orbits and 11 contact graphs.
+
+real	2m53.783s
+user	10m31.780s
+sys	0m1.839s

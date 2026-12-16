@@ -1,0 +1,5 @@
+Verified scalar envelope on 456 Bernstein boxes
+Center adjusted energy [185.29503020170 +/- 4.95e-12] linear loss [1.56011e-8 +/- 1.84e-15]
+Sphere charge [1.5941e-6 +/- 1.48e-11] polynomial charge [2.1477e-5 +/- 8.00e-11]
+PASS E > 185.287614 in the stated neighborhood
+PASS Procrustes radius .34, unordered Gram radius .916

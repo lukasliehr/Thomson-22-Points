@@ -1,0 +1,11 @@
+PASS  Delaunay face cuts and separable rim-price bound
+degree 4 blocks 8982 moments 27385 bound_floor_16 1852882610428823221 residual_loss_ceil_16 1433288480725
+PASS row 262 group 2
+row 262 has at most 0 weak among 11 edges [(0, 1), (2, 9), (4, 12), (5, 13), (7, 8), (10, 11), (14, 15), (16, 17), (16, 21), (18, 19), (19, 20)]
+degree 4 blocks 8739 moments 26922 bound_floor_16 1852904503102627904 residual_loss_ceil_16 1169566009560
+PASS row 262 group 2
+row 262 has at most 0 weak among 6 edges [(0, 4), (1, 7), (10, 17), (11, 19), (14, 20), (15, 16)]
+degree 4 blocks 8593 moments 26644 bound_floor_16 1852934269332751534 residual_loss_ceil_16 2138071025420
+PASS row 262 group 2
+row 262 has at most 0 weak among 4 edges [(0, 3), (1, 6), (9, 17), (13, 20)]
+row 262 bound_floor_16 1852878248690848414 excluded condition ([(0, 5), (1, 2)], 1, 1)

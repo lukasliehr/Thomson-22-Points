@@ -1,0 +1,8 @@
+PASS  Delaunay face cuts and separable rim-price bound
+row 12279 subgroup 1 bound_floor_16 1852881482259137329 weak [(0, 3)] ban [] count 0 in []
+row 12279 subgroup 1 bound_floor_16 1852885273580489084 weak [(0, 2)] ban [] count 0 in []
+row 12279 subgroup 1 bound_floor_16 1852887564751972112 weak [(3, 9)] ban [(0, 2), (0, 3), (4, 5), (4, 12), (14, 15), (15, 20), (16, 21), (17, 21)] count 0 in []
+PASS 12279, two six-edge trees and eight isolated vertices
+PASS 12279, orbit counts before any further restrictions [3, 21, 54, 125, 159, 121]
+PASS 12279, conditional orbit counts assuming at most one D insertion [3, 18, 41, 71, 67, 30]
+PASS 12279, conditional orbit counts assuming at most one B and one D [3, 15, 28, 29, 13, 0]

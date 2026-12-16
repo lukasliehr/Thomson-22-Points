@@ -1,20 +1,45 @@
 #!/usr/bin/env bash
-# Read HANDOFF.md for the starting assumptions of each replay.
+# See HANDOFF.md for the starting hypothesis of each depth.
 set -euo pipefail
 cd "$(dirname "$0")"
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1
-export LC_ALL=C PYTHONDONTWRITEBYTECODE=1 JOBS="${JOBS:-6}"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1
+export LC_ALL=C PYTHONDONTWRITEBYTECODE=1 JOBS="${JOBS:-5}"
 if (( $# > 1 )); then echo 'Use a single replay depth.' >&2; exit 2; fi
-case "${1:---inventory}" in
+depth=${1:---inventory}
+case "$depth" in
   --inventory)
-    echo 'File and incidence checks only. Energy comparisons are skipped.'
-    python3 -B finish9/template.py
+    sha256sum --quiet -c FINAL.sha256
+    bash replay-two.sh --inventory
+    exec python3 -B finish22/inventory.py ;;
+  --direct)
+    python3 -B finish22/inventory.py
+    printf '%s\n' finish22/proofs/*.qx double22/{lo8,hi8}.qx |
+        xargs -P "$JOBS" -n1 python3 -B finish22/direct.py --check
+    echo 'PASS second calculation of all ten strict comparisons.'
     exit ;;
-  --delta)
-    echo 'Assuming coverage through the 36 weak and zero strong checkpoint.' ;;
-  --new|--checkpoint|--full)
-    bash fourth/latest.sh "$1" ;;
-  *) echo 'Usage: bash replay.sh [--inventory|--delta|--new|--checkpoint|--full]' >&2; exit 2 ;;
+  --cell) exec python3 -B cell22/check.py ;;
+  --four|--33|--35|--distance|--shape) exec bash replay-two.sh "$depth" ;;
+  --two) exec bash replay-two.sh --tail ;;
+  --last)
+    echo 'Assuming the verified two-marking checkpoint.' ;;
+  --tail|--core)
+    echo 'Assuming the four-mesh checkpoint.'
+    python3 -Bu sparse22/replay.py --core ;;
+  --nine|--delta|--new|--checkpoint|--full)
+    case "$depth" in
+      --new|--checkpoint|--full) bash fourth/latest.sh "$depth" ;;
+      --delta) echo 'Assuming 36 weak and zero all-contact families.' ;;
+      --nine) echo 'Assuming nine weak and zero all-contact families.' ;;
+    esac
+    if [[ "$depth" != --nine ]]; then
+        python3 -B finish9/template.py
+        python3 -Bu sparse22/from36.py
+    fi
+    python3 -Bu sparse22/replay.py --core --from-nine ;;
+  *) echo 'Usage: bash replay.sh [--inventory|--last|--direct|--cell|--two|--tail|--nine|--delta|--new|--checkpoint|--full]' >&2; exit 2 ;;
 esac
-python3 -B finish9/template.py
-python3 -B -u finish9/check9.py
+python3 -B finish22/spectrum.py
+python3 -B finish22/inventory.py
+python3 -Bu finish22/cover.py
+python3 -Bu double22/verify.py
+echo "PASS both remaining markings excluded. No unresolved competitors under the starting assumptions of $depth."

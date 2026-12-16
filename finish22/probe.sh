@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+module=$(cd "$(dirname "$0")" && pwd)
+root=$(dirname "$module")
+export PYTHONPATH="$module:$root/geometry:$root/third:$root/third/cones:$root/next/hybrid"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export STABILIZE=1 ANGLE=0 PROFILE=spokes D="${D:-6}" COMPOUND=2 ENDPTS=1 DF=4 STYLE=0
+export LOCAL=0 REDUCE=1 RIMS=0 GATES=0 RICH=A LEVEL=0 JOIN=2
+unset FAR NOD NOSIGN POLAR RESUME SOLID
+export ROW=264 TAG="${1:?Output name}"
+out="${OUT:-$root/scratch}"
+mkdir -p "$out"
+cd "$out"
+for x in nt jac; do
+    if [[ ! -s "$x.so" || "$root/next/hybrid/$x.cpp" -nt "$x.so" ]]; then
+        g++ -std=c++20 -O3 -march=native -ffast-math -shared -fPIC "$root/next/hybrid/$x.cpp" -o "$x-$$.so"
+        mv "$x-$$.so" "$x.so"
+    fi
+done
+python3 -B -u "$module/${SCRIPT:-model}.py"

@@ -1,0 +1,3 @@
+PASS removing any one of the eight witnesses leaves a gap. A cut moved by .001 is rejected.
+PASS  Delaunay face cuts and separable rim-price bound
+PASS wrong marking, duplicate cut, zero factors and surplus block rejected.

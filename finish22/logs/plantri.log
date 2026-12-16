@@ -1,0 +1,33 @@
+plantri58.tar.gz: OK
+   7812240 pool0.g6
+   7695548 pool1.g6
+   7719831 pool2.g6
+   7818317 pool3.g6
+   7749225 pool4.g6
+   7637868 pool5.g6
+   7823443 pool6.g6
+   7826842 pool7.g6
+  62083314 total
+f7ddaea5a17fb7cb07de83180a447db2d3930352f6caf9e7f0b8a4554dd1212d  -
+
+real	4m27.995s
+user	10m47.797s
+sys	0m5.426s
+./screened -c4 -g 22 0/8 
+7812240 triangulations written to stdout; cpu=79.47 sec
+./screened -c4 -g 22 1/8 
+7695548 triangulations written to stdout; cpu=80.24 sec
+./screened -c4 -g 22 2/8 
+7719831 triangulations written to stdout; cpu=80.32 sec
+./screened -c4 -g 22 3/8 
+7818317 triangulations written to stdout; cpu=79.21 sec
+./screened -c4 -g 22 4/8 
+7749225 triangulations written to stdout; cpu=78.86 sec
+./screened -c4 -g 22 5/8 
+7637868 triangulations written to stdout; cpu=79.50 sec
+./screened -c4 -g 22 6/8 
+7823443 triangulations written to stdout; cpu=77.71 sec
+./screened -c4 -g 22 7/8 
+7826842 triangulations written to stdout; cpu=79.60 sec
+f7ddaea5a17fb7cb07de83180a447db2d3930352f6caf9e7f0b8a4554dd1212d  -
+PASS new enumeration matches the screening input.

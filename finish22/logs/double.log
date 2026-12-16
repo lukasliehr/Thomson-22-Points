@@ -1,0 +1,7 @@
+lo8.qx cuts [[0, 6, -550]] degree 8 bound_floor_16 1852876871715395050 loss_ceil_16 18536379203
+hi8.qx cuts [[0, 6, 550]] degree 8 bound_floor_16 1852880082220720764 loss_ceil_16 15159180799
+PASS 264, weak {(3,11),(8,15)}, minimum_floor_16 1852876871715395050
+
+real	0m37.562s
+user	0m37.252s
+sys	0m0.208s
