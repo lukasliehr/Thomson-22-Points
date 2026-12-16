@@ -1,45 +1,73 @@
-# The 22-point Thomson problem
+# The Thomson problem for 22 points
 
-**The final two cases have been excluded.** This project gives a staged computer-assisted proof that the tetrahedrally symmetric configuration below minimizes the Coulomb energy of 22 equal charges on the unit sphere, uniquely up to rotations and permutations.
+This repository gives a computer-assisted proof that the Coulomb energy of 22 points on the unit sphere has a unique minimizer up to rotations and relabelling. Its symmetry group is the full tetrahedral group. The convex hull has 22 vertices, 60 edges and 40 triangular faces.
 
-**[Read the proof](PROOF.md)** · [Ten final comparisons](finish22/README.md) · [Verification record and assumptions](finish22/VERIFICATION.md) · [Replay instructions](HANDOFF.md)
+[Analytic arguments (PDF)](AnalyticArguments/analytic_arguments.pdf) · [Proof and certificate links](AnalyticArguments/PROOF.md) · [Reproduce the calculation](Certificates/README.md) · [Verification record](Certificates/verification/README.md)
 
-For unordered pairs,
-$$
-E_{22}=\min_{x_i\in S^2}\sum_{i<j}\frac1{\|x_i-x_j\|}
-      =185.287536149307582043997206980445049436\ldots .
-$$
+![The three orbits of the 22-point minimizer rotating about a threefold axis.](Visualization/thomson-22-minimizer.svg)
 
 ## The configuration
 
-Take the six signed coordinate vectors, the four normalized sign vectors with positive sign product, and the twelve normalized signed permutations of $(1,1,s)$ with negative sign product. The parameter is the unique critical point of the energy in this family for $.1996\le s\le .1998$. It is
-$$
-s=0.199701665176688896565839616761\ldots .
-$$
-The [root and energy enclosures](local/local.log) have widths $10^{-104}$ and $10^{-100}$. A [second energy calculation](finish22/spectrum.py) uses the seventeen distinct products and their exact multiplicities. The configuration has 24 orthogonal symmetries.
+For distinct points $X=(x_0,\ldots,x_{21})$ of $S^2$, put
 
-## The last step
+```math
+E(X)=\sum_{0\le i<j\le21}\frac{1}{\lVert x_i-x_j\rVert}.
+```
 
-The [previous checkpoint](sparse22/TWO.md) left one completed mesh and two possible markings. Both were proper subgraphs of the reference contact graph at threshold $.475$. Fixing the marking lets each face use one state and each pair use one product interval. The last comparison needs only four split coordinates across both cases.
+Define $P(s)$ by the following three orbits.
 
-| Possible competitor | New inequalities | Smallest certified floor |
+| Size | Points |
+|---:|---|
+| 6 | The positive and negative coordinate unit vectors |
+| 4 | The vectors $(\pm1,\pm1,\pm1)/\sqrt{3}$ for which the three signs have product $+1$ |
+| 12 | The signed permutations of $(1,1,s)/\sqrt{2+s^2}$ for which the three signs have product $-1$ |
+
+Let $s_*$ be the unique critical point of $s\mapsto E(P(s))$ on $[0.1996,0.1998]$.
+
+**Theorem.** Every configuration $X$ satisfies $E(X)\ge E(P(s_*))$. Equality holds exactly when a rotation and a permutation of the points take $X$ to $P(s_*)$.
+
+```math
+\begin{aligned}
+s_* &= 0.19970166517668889656583961676107747066\ldots,\\
+E(P(s_*)) &= 185.287536149307582043997206980445049436\ldots .
+\end{aligned}
+```
+
+The [interval calculation](Certificates/local/LOCAL.md) encloses the parameter and the energy in intervals of widths $10^{-104}$ and $10^{-100}$, respectively. A [second calculation](Certificates/verification/reference_interval.py) groups the 231 unordered pairs by their seventeen distinct inner products and recovers the same decimal endpoints using only integers.
+
+## How the proof works
+
+A local estimate proves uniqueness near the proposed minimizer. The global argument joins pairs of points with inner product at least $0.475$. Every global minimizer gives a planar graph whose faces are triangles and quadrilaterals. Adding a suitable diagonal to each quadrilateral yields a triangulation with quantitative bounds on the edge lengths and face planes.
+
+The geometric filters leave 62,083,314 unlabelled triangulations. Successive energy inequalities reduce all possible competitors to two ways of removing contacts from the minimizer's graph. Both are excluded by lower bounds strictly above $185.28753615$.
+
+| Last cases | Comparisons | Least certified lower bound |
 |---|---:|---:|
-| [59 contacts](finish22/README.md) | 8 | 185.2876450505785061 |
-| [58 contacts](double22/README.md) | 2 | 185.2876871715395050 |
+| [One inserted diagonal](Certificates/finish22/README.md) | 8 | 185.2876450505785061 |
+| [Two inserted diagonals](Certificates/double22/README.md) | 2 | 185.2876871715395050 |
 
-Every floor exceeds $U=185.28753615>E_{22}$. The first cover uses an involution that swaps two pairs of contacts simultaneously. The second uses a single split at $.550$ and two projection matrices per vertex. A [second implementation](finish22/direct.py) also verifies all ten strict comparisons. The [local comparison at a change of diagonal](cell22/README.md) is a separate result and can be omitted from the global proof.
+The margins apply to these restricted cases. Arbitrarily small perturbations of the minimizer can have arbitrarily small positive excess energy.
 
-## Verification status
+## Repository
 
-This is a computer-assisted argument with [explicit trust assumptions](finish22/VERIFICATION.md). The latest Worldstream work regenerated the filtered triangulation census, checked the analytic prerequisites, audited the recorded batch outputs, and replayed the arithmetic from the 16,060-weak and 62-all-contact checkpoint through the final exclusions. The large intermediate graph screens rely on the earlier recorded computations. A fresh, uninterrupted full run and independent mathematical review remain worthwhile.
+| Directory | Contents |
+|---|---|
+| [AnalyticArguments](AnalyticArguments/) | The theorem, geometric reductions, certificate arguments and TeX source |
+| [Certificates](Certificates/) | Stored witnesses, arithmetic checkers, graph enumeration, replay instructions and audit logs |
+| [Visualization](Visualization/) | The rotating minimizer above and its reproducible SVG generator |
 
-On Worldstream, from the project root, the last two cases can be checked with
+## Verification
+
+The [full replay on Worldstream](Certificates/verification/runs/full.log) completed on 16 December 2026 in 73 minutes and 41 seconds. All 678 screening batches reproduced the retained graphs byte for byte. A second implementation checked the ten final inequalities. The [verification record](Certificates/verification/README.md) describes the checks and the trusted dependencies, including the bundled plantri 5.8 generator. Independent mathematical and implementation review is welcome.
+
+From the repository root, with the [dependencies](Certificates/README.md#environment) installed, use the following commands for a quick check.
 
 ```bash
-export PATH="$HOME/N16/env/py/bin:$PATH"
 bash replay.sh --inventory
 JOBS=4 bash replay.sh --last
 JOBS=4 bash replay.sh --direct
 ```
 
-See the [replay table](HANDOFF.md#replay-depths) for the starting hypothesis of each command, including the full route. Historical checkpoint documents and logs retain the open counts they had at the time. The previous [two-case summary](README-two.md), [four-mesh summary](README-four.md), [strategy](ROUTE.md) and [sources](SOURCES.md) give the provenance.
+The last two commands assume the [two-marking reduction](Certificates/sparse22/TWO.md). Use `bash replay.sh --full` for the whole argument, including graph generation. See [replay depths](Certificates/README.md#replay-depths) for the other starting points.
+
+Related solutions for [15 points](https://github.com/lukasliehr/Thomson-15-Points) and [16 points](https://github.com/lukasliehr/Thomson-16-Points) use several of the same analytic ideas. The [source notes](AnalyticArguments/SOURCES.md) describe the connections.

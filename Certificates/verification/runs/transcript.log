@@ -1,0 +1,4 @@
+PASS 39 ordered milestones from the local comparison through both final covers.
+PASS all nine residual stream lengths and digests.
+PASS both arithmetic implementations strictly exceed U on the same ten boxes.
+PASS the full transcript and the separate replay agree on all ten floors.

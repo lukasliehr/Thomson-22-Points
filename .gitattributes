@@ -8,3 +8,10 @@
 *.json -text
 *.tsv -text
 *.sha256 -text
+*.pdf binary
+*.svg text eol=lf
+*.tex text eol=lf
+*.out -text
+*.fit -text
+*.check -text
+*.export -text

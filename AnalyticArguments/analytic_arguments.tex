@@ -1,0 +1,1194 @@
+\documentclass[reqno,a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype,xcolor}
+\usepackage[hmargin=30mm,vmargin=31mm,includehead]{geometry}
+\usepackage{hyperref}
+\definecolor{link}{RGB}{19,77,119}
+\hypersetup{colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link,
+ pdftitle={The Thomson problem for twenty-two points},
+ pdfsubject={Analytic arguments and a computer-assisted proof}}
+\emergencystretch=1.5em
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{calculation}[theorem]{Certificate}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\perm}{\operatorname{perm}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\mH}{\mathcal H}
+\newcommand{\mW}{\mathcal W}
+\newcommand{\cert}[1]{\href{https://github.com/lukasliehr/Thomson-22-Points/blob/main/Certificates/#1}{\nolinkurl{#1}}}
+\newcommand{\repo}{\url{https://github.com/lukasliehr/Thomson-22-Points}}
+\newcommand{\ipair}[1]{t_{#1}}
+\newcommand{\slack}{\varepsilon}
+\newcommand{\ssec}[1]{\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\smallid}[1]{\texttt{\small #1}}
+\newcommand{\E}{\mathbb E}
+
+\begin{document}
+
+\title[The Thomson problem for twenty-two points]{The Thomson problem for twenty-two points\\
+\normalsize A computer-assisted proof}
+\date{December 2026}
+\begin{abstract}
+We give a computer-assisted argument for the minimum of the Coulomb energy of
+twenty-two points on the unit sphere. The proposed minimizer consists of
+three orbits of sizes six, four and twelve under the full tetrahedral group.
+The proof separates a local comparison at this configuration from a global
+exclusion argument. A completion of the short-arc contact graph allows one
+inequality to treat many different choices of missing contacts. The last
+triangulation admits only two possible markings. Fixing them reduces the
+final calculation to ten inequalities in closed boxes. We describe the
+mathematical implications of the checks and the computational assumptions.
+\end{abstract}
+\maketitle
+
+\section{The configuration and the result}\label{sec:theorem}
+
+For a tuple $X=(x_0,\dots,x_{21})$ of unit vectors in $\RR^3$, write
+\[
+ t_{ij}=x_i\cdot x_j,\qquad
+ f(t)=(2-2t)^{-1/2},\qquad
+ E(X)=\sum_{0\le i<j\le21}f(t_{ij}).
+\]
+Energy is infinite at collisions. We count each unordered pair once. Two
+tuples are congruent if an orthogonal transformation and a permutation of
+the labels take one to the other.
+
+Put $u=(2+s^2)^{-1/2}$ and $v=1/\sqrt3$. Denote by $P(s)$ the union of
+the following three sets, in any fixed order.
+\begin{align*}
+ \CC &=\{\pm e_1,\pm e_2,\pm e_3\},\\
+ \TT &=\{v(\epsilon_1,\epsilon_2,\epsilon_3):\
+             \epsilon_i=\pm1,\ \epsilon_1\epsilon_2\epsilon_3=1\},\\
+ \SSS &=\{u(\epsilon_1 a_1,\epsilon_2 a_2,\epsilon_3 a_3):\
+       (a_1,a_2,a_3)\in\perm(1,1,s),\
+       \epsilon_i=\pm1,\ \epsilon_1\epsilon_2\epsilon_3=-1\}.
+\end{align*}
+Here $\perm$ denotes the set of distinct permutations. Let $F(s)=E(P(s))$.
+
+\begin{theorem}\label{thm:main}
+With the verified inequalities and enumeration of Section~\ref{sec:verification},
+$F'$ has a unique zero $s_*$ on $[.1996,.1998]$ and
+\[
+ E(X)\ge F(s_*)\qquad (X\in(\Sph^2)^{22}).
+\]
+Equality holds precisely for the tuples congruent to $P=P(s_*)$. The
+orthogonal symmetry group has order $24$. The convex hull has $60$ edges
+and $40$ triangular faces.
+\end{theorem}
+
+The following numbers specify strict lower endpoints for $s_*$ and $E(P)$,
+respectively. The line breaks within each number do not interrupt its digits.
+\begin{align*}
+ s_0 &= 0.1997016651766888965658396167610774706631473319379313\\[-2pt]
+ &\phantom{{}=0.}4955752198586582869743740721547002023751808879762531,\\
+ E_0 &=185.28753614930758204399720698044504943601705813869173\\[-2pt]
+ &\phantom{{}=185.}87900206671648622005129454133833821554599740780225.
+\end{align*}
+The enclosures have $0<s_*-s_0<10^{-104}$ and $0<E(P)-E_0<10^{-100}$.
+In particular $E(P)<U$, where
+\[
+                         U=185.28753615 .
+\]
+Throughout the proof terminating decimals in comparisons are exact rationals.
+
+\begin{table}[ht]
+\caption{Products within and between the three orbits. Multiplicities
+are given in the same order as the values.}\label{tab:spectrum}
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Pairs & Values & Multiplicities\\
+\midrule
+$\CC,\CC$ & $-1,0$ & $3,12$\\
+$\TT,\TT$ & $-1/3$ & $6$\\
+$\CC,\TT$ & $v,-v$ & $12,12$\\
+$\CC,\SSS$ & $u,-u,su,-su$ & $24,24,12,12$\\
+$\TT,\SSS$ & $-(2+s)uv,(2-s)uv,suv$ & $12,12,24$\\
+$\SSS,\SSS$, same small coordinate & $(s^2-2)u^2,-s^2u^2$ & $6,12$\\
+$\SSS,\SSS$, different positions & $(1+2s)u^2,(1-2s)u^2,-u^2$ & $12,12,24$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, using the reductions below]
+Table~\ref{tab:spectrum} follows by multiplying signs coordinatewise.
+For two points of $\SSS$ the relative sign pattern has an even number of
+minus signs. If the small coordinates differ, the three unsigned
+contributions are $s,s,1$ times $u^2$. The four allowable patterns give
+the last row. Summing $f$ with the displayed multiplicities gives $F$.
+
+The interval computation \cert{local/prove.py} checks opposite signs of
+$F'$ at the two endpoints of the narrow enclosure, and $F''>0$ on the
+larger interval. It bounds $F$ on the narrow one. The independent integer
+calculation in \cert{verification/reference_interval.py} groups the products
+as $g(s)(2+s^2)^{-p/2}3^{-q/2}$ with $\deg g\le2$. It differentiates
+these expressions and bisects using the sign of $F'$ with outward
+rounding. It recovers the same $104$ and $100$ decimal places.
+
+There are exactly $60$ pairs with product above $.475$. Each has
+$t_{ij}>.57735$ and every off-diagonal product is below $.72775$.
+Thus $p_i+p_j$ exposes the edge $p_ip_j$, since
+$1+.57735>2(.72775)$. The hull is full dimensional. It attains the planar
+edge bound and hence has only triangular faces. Euler's formula gives 40.
+
+The $24$ signed permutation matrices with positive product of the
+three signs preserve $P$. Conversely, the graph of products above
+$.475$ distinguishes $\TT$ intrinsically. Its vertices have degree
+six and exactly three neighbors of degree six. Those of $\CC$ have
+degree six and two such neighbors, and those of $\SSS$ have degree five.
+This follows by counting signs in Table~\ref{tab:spectrum}.
+Every symmetry therefore permutes the four points of $\TT$.
+Since they span $\RR^3$, there are at most $4!$ such symmetries.
+
+A global minimizer exists by compactness, since a minimizing sequence
+has bounded energy and cannot approach a collision. Every minimizer has
+$E<U$ and is stationary. Sections~\ref{sec:force}--\ref{sec:moments}
+reduce it either to the reference contact graph or to the two markings
+of Section~\ref{sec:final}. Section~\ref{sec:local} settles the former.
+Both markings force $E>U$ by the last ten comparisons. This proves the
+energy assertion and uniqueness. A coordinate transposition is a
+reflection preserving $P$, so allowing only rotations and relabelling
+gives the same set of minimizers.
+\end{proof}
+
+\section{Local uniqueness and the reference graph}\label{sec:local}
+
+The field of tangent forces is equivariant under relabelling and orthogonal
+changes of coordinates. At each point of $\CC$ a half-turn in the stabilizer
+kills every invariant tangent vector. At each point of $\TT$ a threefold
+rotation does the same. At a point of $\SSS$ a reflection fixes a single
+tangent direction, spanned by the derivative with respect to $s$. By
+transitivity the coefficient of this derivative in the gradient is
+constant on $\SSS$. The equation $F'(s_*)=0$ therefore implies
+stationarity of the unrestricted tuple $P$.
+
+For a second tuple $Y$ let $\delta$ be the Euclidean norm of the
+differences of the $231$ unordered Gram products. Regard tuples as
+$22\times3$ matrices of rows. Apply an orthogonal transformation to $Y$
+that maximizes $\tr(P^T Y)$, so that $P^T Y$ is symmetric positive
+semidefinite. Write $d=Y-P$, $D=\norm{d}_F^2$, $A=P^T d$, $M=d^T d$ and
+$\rho=22/3$. Symmetry gives $P^TP=\rho I$ and $A\succeq-\rho I$.
+Since both Gram matrices have unit diagonal, expansion gives
+\begin{align}
+ \delta^2
+ &=\rho D+\norm{A+M}_F^2-\tfrac12\norm{M}_F^2 \notag\\
+ &=\tfrac12\norm{M+\sqrt2 A}_F^2+
+       \tr\big(M(\rho I+(2-\sqrt2)A)\big).\label{eq:align}
+\end{align}
+It follows that $D\le3\delta^2/\rho$ and $\delta^2\ge\rho D-D^2/2$.
+For $\delta\le.0749$ these bounds imply $D<r^2$ with $r=.029$.
+
+\begin{lemma}\label{lem:local}
+If $\delta\le.0749$ and $Y$ is not congruent to $P$, then $E(Y)>E(P)$.
+\end{lemma}
+\begin{proof}
+For each pair let $a=p_i\cdot p_j$, $b=f(a)$, $q=d_i\cdot d_j$,
+$L=p_i\cdot d_j+p_j\cdot d_i$, $z=b^2 L$, $w=b^2q$. For
+$V=\norm{y_i-y_j}$ we have $b^2 V^2=1-2(z+w)$. Since $\abs z<1/2$,
+putting $H=b(1+z)$ in
+\[
+ \frac1V-\frac{3H-V^2 H^3}{2}
+       =\frac{(VH-1)^2(VH+2)}{2V}\ge0
+\]
+gives the lower expression, after division by $b$,
+\[
+ 1+z+w+\tfrac32 z^2+3zw+\tfrac52 z^3+z^4+(3+z)z^2w .
+\]
+The last two terms are at least $-49w^2/16$ by completing the square.
+
+Flatten $d$ into $66$ real coordinates, put $s_i=\norm{d_i}^2$, and define
+$Ud=(p_i\cdot d_i)_i=-s/2$, $J=I-U^TU$ and
+$Wd=\sum_i p_i\times d_i=0$. We use $U$ for this radial map
+only in the present proof. Let $Q$ denote the symmetric matrix with
+\[
+ d^TQd=\sum_{i<j}\left[b^3\big(q-a(s_i+s_j)/2\big)+\tfrac32 b^5 L^2\right].
+\]
+Here stationarity replaced the sum of the linear terms by its radial
+part. Substitution of $d=Jd-U^Ts/2$ leaves the cubic
+\[
+ C(d)=\sum_{i<j}\big(3b^5 Lq+\tfrac52 b^7 L^3\big)-s^TUQJd .
+\]
+Let $C_i$ be the slices of its symmetric tensor. Write
+\[
+ K=JQJ+32U^TU+10W^TW-.015I,\qquad
+ R_{ij}=\tr(K^{-1}C_iK^{-1}C_j).
+\]
+The interval matrix checks in \cert{local/prove.py} give
+$UQU^T\succ0$, $K\succ0$ and $R\prec34^2 I$.
+The Frobenius norm of $K^{-1/2}(\sum d_i C_i)K^{-1/2}$, now summing
+over scalar coordinates, is $\sqrt{d^TRd}$. Hence
+$\abs{C(d)}\le34r\, d^TKd$. Using $\sum_{i<j}q^2\le D^2/2$ gives
+\[
+ E(Y)-E(P)\ \ge\ (1-34r)d^TKd+
+ \left[.015-\left(8+\tfrac{49}{32}\max b^5\right)r^2\right]D
+ \ \ge\ 10^{-6}D.
+\]
+The last numerical comparison uses the reference intervals.
+\end{proof}
+
+\begin{calculation}[Reference contact graph]\label{cal:ref}
+Suppose $E(Y)\le U$ and the graph of products at least $.475$ is the
+reference graph in these labels. With the nonedge bounds of
+Section~\ref{sec:force}, the degree-ten comparison in \cert{candidate/replay.py}
+gives
+\[
+ E(Y)-\frac1{4000}\sum_{i<j}(t_{ij}-\tau_{ij})^2
+   \ \ge\ 185.287535345521810745 ,
+\]
+where each rational target $\tau_{ij}$ differs from its reference product
+by less than $10^{-9}$. Thus $\delta<.056727$ by the triangle inequality.
+\end{calculation}
+The comparison uses labelled tangent and Legendre squares of the form
+described below. The constant is the net result after charging all
+polynomial remainders. It places such a minimizer within
+Lemma~\ref{lem:local}. The stronger radius $.365$ from the supplementary
+cubic tensor calculation is unnecessary here.
+
+\section{Stationarity and the contact graph}\label{sec:force}
+
+For the rest of the proof $U=185.28753615$. Let $X$ be a putative
+minimizer. Differentiating along the tangent planes gives
+\begin{equation}\label{eq:force}
+ \sum_{j\ne i} f'(t_{ij})(x_j-t_{ij}x_i)=0,\qquad
+ f'(t)=(2-2t)^{-3/2}=f(t)^3 .
+\end{equation}
+All constraints introduced from now on are necessary conditions. In
+particular, stationarity is for the original energy on the product of
+spheres, even if a product happens to equal a threshold in a case split.
+
+Set
+\[
+ a=.475,\quad b=.795,\quad h=.817,\quad
+ \ell=2h^2-1=.334978,\quad r=.515.
+\]
+Write $G$ for the graph on the $22$ points with $ij$ an edge when
+$t_{ij}\ge a$. We call its edges contacts. Draw them by the short great
+circle arcs. A common contact of $i,j$ is a vertex joined to both of them.
+
+\subsection{Two sources of positivity}\label{sec:positive}
+Let $P_k$ be the Legendre polynomial with $P_k(1)=1$. By the spherical
+harmonic addition formula the matrix $(P_k(t_{ij}))_{i,j}$ is positive
+semidefinite. Its trace product with a positive semidefinite matrix
+is nonnegative. One may use the same coefficient for all labels,
+pull coefficients back from classes of labels, or keep the labels
+separate.
+
+For a second family of tests, fix $i$ and use a complex orthonormal
+coordinate $\zeta_i(j)$ for the projection of $x_j$ onto $x_i^\perp$.
+For any real vector of polynomial weights $\phi_{ij,k}$ the vector
+\[
+ Z_{ik}=\sum_{j\ne i}\zeta_i(j)^k\phi_{ij,k}(t_{ij})
+\]
+satisfies $Z_{ik}^* H Z_{ik}\ge0$ for every real positive semidefinite
+matrix $H$. This is a labelled form of the three-point method
+\cite{cohnwoo}. The weights can depend on the pair, its interval or
+the class of the endpoint. If $u=t_{ij}, v=t_{ip}, w=t_{jp}$, the
+real part of $(\overline{\zeta_i(j)}\zeta_i(p))^k$ is $Q_k$, where
+\begin{equation}\label{eq:root}
+ Q_0=1,\quad Q_1=w-uv,\quad
+ Q_{k+1}=2(w-uv)Q_k-(1-u^2)(1-v^2)Q_{k-1}.
+\end{equation}
+Indeed, the complex number inside the power has real part $w-uv$
+and squared modulus $(1-u^2)(1-v^2)$. Diagonal terms have multiplier
+$(1-u^2)^k$. Thus these positive forms use at most three labels.
+
+Taking the inner product of \eqref{eq:force} with weighted sums of
+projections gives further identities of the same size, with arbitrary
+sign. The diagonal term uses $(1-u^2)f'(u)=(1+u)f(u)/2$.
+The cross term with weights $\lambda$ uses
+$(w-uv)(f'(u)\lambda(v)+f'(v)\lambda(u))$.
+Subtract nonnegative forms from $E$, add such zero terms, and
+distribute the pair terms among triples. Free polynomial transfers
+are valid whenever their sum over the occurrences of a pair is zero.
+A verified lower bound on each resulting triple function gives a
+lower bound on $E$ by summation.
+
+\subsection{Bounds used in the reduction}
+We list the certificate statements precisely to separate what is
+checked numerically by exact or enclosing arithmetic from what follows
+by geometry. File links are relative to the certificate tree.
+
+\begin{calculation}[Products and incidence]\label{cal:products}
+Every stationary configuration with $E\le U$ has $t_{ij}<b$ for
+$i\ne j$. Each pair with $t_{ij}\in[.115,.626]$ has at least one
+common contact. Each pair with $t_{ij}\in[.435,.515]$ has at least two.
+The drawings at thresholds $.475$ and $.470$ are crossing-free.
+\end{calculation}
+
+Here are some details of these implications. For separation, a
+Legendre minorant gives a first upper bound $.86$. For two marked anchors
+$X,Y$ of product $t$, and a remaining point $z$ with $u=X\cdot z$,
+$v=Y\cdot z$, projecting their forces onto the other anchor gives
+\[
+ (1+t)f(t)+\sum_z\big((v-tu)f'(u)+(u-tv)f'(v)\big)=0 .
+\]
+A minorant on the interactions among the other twenty points and completion
+of harmonic squares reduces the test to three variables $t,u,v$.
+The upper bounds are successively $.83,.81,.80,.795$.
+For a pair with no common contact the same method restricts at least one
+of $u,v$ to be at most $a$. The explicit functions and endpoint
+interpolation are in \cert{structure/README.md}.
+For the exactly-one-neighbor test the indicator of being the common
+neighbor, minus $1/20$, sums to zero over the remaining points.
+Choose the normal to the two anchors so the marked neighbor has
+nonnegative normal coordinate. This fixes a sign in the angular
+extension of \eqref{eq:root}. The two intervals meeting at $.475$ are
+checked as described in \cert{structure/threepoint/README.md}.
+
+For crossing, take two arcs with diagonals of products $u,v$ and
+side products $s_1,\ldots,s_4$. If they cross, convex combinations
+$y,z$ of their respective endpoint pairs are positively proportional.
+Use coefficients $(1\pm A)/2,(1\pm B)/2$ and set $p=(1+a)/2$.
+Then $\norm y\norm z=y\cdot z\le b$ and both norms are at least
+$\sqrt p$. In particular $u,v\le 2b^2/p-1$. Bounding $A,B$ from the
+separation of the four points and completing a square gives the necessary
+inequality at threshold $.475$
+\[
+ \sum_{i=1}^{4}\left(s_i-p+\frac{(s_i-p)^2}{4c}\right)
+              -\lambda(u+v-2a)\ge0,\quad c=.1271,\quad\lambda=.867.
+\]
+The sides also have $s_i\ge.497$. The scalar estimates and the second
+set of constants for $.470$ are proved in \cert{structure/README.md}.
+Subtract a nonnegative multiple of the displayed inequality, mark the
+four endpoints, and separate triples according to the sides, diagonals
+and bulk labels. This gives strict energy lower bounds $185.292986903$
+and $185.288089677$, respectively, for the two crossing tests.
+
+\begin{calculation}[Counts]\label{cal:degrees}
+Let $m$ be the number of contacts and $q$ the number of graph triangles.
+The contact degrees are between four and seven, and a vertex of degree
+seven lies in at least six triangles. We have
+\[
+                 q-2m+80\le0 .
+\]
+Subject to planarity with each contact in at most two triangles and
+$q=2m-80$, one has $54\le m\le60$ and $n_4+n_7\le5$, where $n_j$
+counts vertices of degree $j$. For $m\ge59$ the last upper bound is four.
+\end{calculation}
+
+The degree comparisons mark one vertex and partition the other
+vertices into classes. For an upper degree violation one selects a
+subset of eight neighbors. For a lower violation one pads the contact
+set to three vertices. The seven-neighbor comparison counts edges among
+those neighbors. In the counting comparisons write
+$w=\sum_i\binom{d_i}2$. The numbers of triples with zero, one,
+two and three contacts are
+\[
+      1540-20m+w-q,\quad 20m-2w+3q,\quad w-3q,\quad q .
+\]
+Also $w-10m+330=n_4+n_7$ on the allowed degree range. Thus the
+triple inequalities give affine inequalities in three integers.
+The accepted constants, enumeration of the integer ranges and
+the role of the extra local multipliers are in \cert{degrees/README.md}
+and \cert{degrees/replay.py}.
+
+\begin{calculation}[Covering]\label{cal:pole}
+Every direction in $\Sph^2$ has product greater than $h$ with a point
+of the configuration.
+\end{calculation}
+
+Indeed, a direction violating the claim can be treated as a distinguished
+twenty-third point of zero charge. The Legendre and tangent Gram
+inequalities still hold on all labels. There is no force equation at
+the new point, and it contributes nothing to the other forces.
+There are $231$ triples containing the new point and $1540$ others.
+The comparison in \cert{hole/README.md} gives a lower bound greater
+than $185.2887219475$ on this branch.
+
+\subsection{What is checked on a continuum}
+The radial approximations in these calculations are verified on closed
+intervals of positive chord $s=\sqrt{2-2t}$. Multiplication by $s$ or
+$s^3$ clears the corresponding denominator. For example, an error in
+$f'$ in a force term is paid using $\abs{w-uv}\le1$ and a bound on the
+other weight. Taylor or polynomial approximation errors enter as
+inequalities with explicit signs.
+
+For a polynomial in tensor Bernstein form, the coefficients bound its
+range because the basis is nonnegative and sums to one. If $D\ge0$
+is required on the feasible set, it suffices to prove a polynomial
+$L$ dominates $\lambda D$ coefficientwise for any $\lambda\ge0$.
+This also works with lower bounds for the coefficients of $L$ and
+upper bounds for those of $D$. One can subdivide both coefficient
+arrays by de Casteljau halving, with directed rounding. On a
+remaining box the checker either pays a proved error bound or
+fails the comparison. Tests involving a square root or an angle
+use additional enclosures as specified in the corresponding modules.
+Sampling is used only in the search for weights.
+
+\section{From the drawing to a triangulation}\label{sec:completion}
+
+A contact arc has no point in its interior. Otherwise the direction of
+a convex combination of the endpoints would be a particle, and its
+product with some endpoint would be at least $\sqrt{(1+a)/2}>b$.
+For a graph triangle the corresponding bound is
+$\sqrt{(1+2a)/3}>b$. Indeed the norm of the convex combination is its
+weighted average product with the corners after normalization.
+Consequently the small triangular region is empty. Each edge has at
+most two common contacts.
+
+On separate spheres for the $c$ components, Euler's formula gives
+\[
+ q-2m+80=8(c-1)+\sum_{F:\,\abs F\ge4}(\abs F-4).
+\]
+Minimum degree four precludes immediate reversal in a facial walk.
+Every triangle is facial on exactly one side in its component.
+The inequality in Certificate~\ref{cal:degrees} now forces connectivity
+and equality. Every facial walk is a triangle or a simple quadrilateral.
+The number of quadrilaterals is $60-m\le6$.
+
+For a quadrilateral $ABCD$ its vertices are in the open hemisphere
+centered at the direction $A+C$. Project centrally to a plane. The face
+is on the bounded side, since otherwise the whole configuration would
+lie in that hemisphere, contradicting Certificate~\ref{cal:pole}.
+If a corner lies in the triangle of the other three, its opposite
+corner is joined to it through the face. The opposite corner has product
+at least $a$ with each of the three, so also with any normalized convex
+combination of them. The resulting contact is impossible. The same
+argument and absence of overlapping edges exclude a straight corner.
+The quadrilateral is strictly convex, with neither diagonal a contact.
+
+\begin{lemma}\label{lem:cover}
+Every direction in a closed face has product greater than $h$ with a
+corner of that face.
+\end{lemma}
+\begin{proof}
+Put $p=(1+a)/2$. For a point whose products with the two endpoints
+of a side are at most $z\in\{h,b\}$ the distance to the side is at
+least $\alpha_z=\arccos(z/\sqrt p)$. At an interior closest foot this
+follows by applying the spherical right triangle formula to the nearer
+endpoint. At an endpoint it follows immediately.
+If a direction in the face has no corner at product greater than $h$,
+take its short arc to the particle supplied by Certificate~\ref{cal:pole}.
+The arc meets a boundary side. The two distances to that side give
+a lower bound $\alpha_h+\alpha_b>\arccos h$, a contradiction.
+The strict comparison follows by squaring
+$\sqrt{(p-h^2)(p-b^2)}>h(b-p)$.
+\end{proof}
+
+Fill each quadrilateral with the two radially outer facets of the hull
+of its four corners. In the coplanar case either choice is admissible.
+This defines a triangulation $T$ and an insertion set $W=T\setminus G$.
+We identify graphs with their edge sets. On each new triangle the
+unit plane normal $n$ chosen with positive height $d$ satisfies
+$n\cdot D\le d$ at the remaining corner $D$. Each triangle has at most
+one inserted side.
+
+\begin{lemma}\label{lem:height}
+Each triangle of $T$ has plane height greater than $h$. In particular
+its three-point Gram matrix $G_F$ satisfies
+$G_F-h^2\one\one^T\succeq0$, and every mesh edge has product at least
+$\ell$.
+\end{lemma}
+\begin{proof}
+If the circumcenter $dn$ is in the closed triangle, apply
+Lemma~\ref{lem:cover} at $n$, using the support inequality in the
+quadrilateral case. Otherwise the circumcenter is across the side
+opposite the obtuse Euclidean angle. For this side $AB$ let
+$t=A\cdot B$, $m_0=(A+B)/\norm{A+B}$ and $q_0=\sqrt{(1+t)/2}$.
+Choose the unit normal $e$ to $\operatorname{span}(A,B)$ toward
+the third point $C$. Write $s=m_0\cdot C$, $g=e\cdot C$. Then
+\[
+ n=\frac{m_0+w e}{\sqrt{1+w^2}},\qquad
+ w=\frac{q_0-s}{g},\qquad d=\frac{q_0}{\sqrt{1+w^2}} .
+\]
+The across-side condition is $w<0$.
+
+If $AB$ is a contact, $1+t<(A+B)\cdot C\le2b$. Thus
+$q_0>.858$, $s<.927$ and
+$\abs{(A-B)\cdot C}/\norm{A-B}<.128$.
+The last inequality uses $\abs{(A-B)\cdot C}<2b-1-a$ and
+$1-t>2(1-b)$. Hence $g>.35$ and $\abs w<.20$, giving $d>h$.
+If $AB$ is inserted, let $w'$ be the slope in the adjacent triangle
+using $-e$. The support inequality gives $w+w'\ge0$.
+Thus $w'\ge\abs w$ and the other height is at most $d$.
+Its circumcenter is inside or across a contact side, so its height
+exceeds $h$ by the cases already handled.
+
+Subtracting $d^2\one\one^T$ gives the Gram matrix of the three
+projections perpendicular to $n$. The two-by-two principal minors
+of $G_F-h^2\one\one^T$ give $t\ge2h^2-1$ on every side.
+\end{proof}
+
+\begin{lemma}\label{lem:tri}
+The triangulation $T$ is 4-connected. If $D_i$ are its degrees, then
+\[
+ 4\le D_i\le10,\qquad n_4(T)\le5,\qquad
+ n_4(T)+\sum_i(D_i-6)_+\le17.
+\]
+\end{lemma}
+\begin{proof}
+Suppose a particle $X$ is in the small region of a three-cycle with
+vertices $A_1,A_2,A_3$. It is the direction of
+$z=\sum\alpha_i A_i$ for nonnegative weights summing to one.
+Then $\norm z=X\cdot z<b$ and
+$\ell+(1-\ell)\alpha_i\le A_i\cdot z<b^2$.
+Thus $\alpha_i\le R=(b^2-\ell)/(1-\ell)$ with $1/3<R<1/2$.
+For a second such particle use weights $\beta$ and vector $z'$.
+The vertices of the truncated simplex are the permutations of
+$(R,R,1-2R)$. Minimizing the bilinear form at its vertices gives
+\[
+ z\cdot z'\ge\ell+(1-\ell)(R^2+2R(1-2R))>b^3,
+\]
+contradicting separation. A single particle inside could have at most
+the three corners as neighbors. It follows that every three-cycle is
+facial.
+
+A path through a deleted vertex can be rerouted along its link, even
+with one other vertex missing. In a separating set of three, the two
+other vertices would have to disconnect the link of each vertex.
+They would be pairwise adjacent, hence would form a face, making
+the two neighbors consecutive on the link. This is impossible.
+
+For a contact degree $d_i$ we have $0\le D_i-d_i\le d_i$. At degree
+seven at most one sector is a quadrilateral. At degree six there are
+at most three. In fact a quadrilateral sector has angle greater than
+$\beta=\arccos(a/(1+a))$, and every sector has angle greater than
+$\pi-2\beta$. For the latter bound maximize
+$(b-uv)/\sqrt{(1-u^2)(1-v^2)}$ on $[a,b]^2$. The derivative in $u$
+has the sign of $bu-v$, so the maximum occurs at a corner. Four
+quadrilateral sectors and two further sectors would exceed $2\pi$.
+This proves the degree bounds. Finally
+\[
+ n_4(T)+\sum_i (D_i-6)_+
+ \le n_4(G)+n_7(G)+2(60-m)\le17 .
+\]
+The scalar comparisons are checked by \cert{maps/geometry.py}.
+\end{proof}
+
+
+\section{A comparison on a whole triangulation}\label{sec:rank}
+
+The purpose of the completion is to delay decisions about $W$. Every
+edge of $T$ has product in $[\ell,b]$, and an edge incident to a vertex
+of completed degree four must already be a contact. For a nonedge of
+$T$ the upper endpoint is $a$. If it has zero or one common
+neighbors in $T$, the corresponding upper endpoint is $.115$ or $.435$.
+This uses the inclusion $G\subseteq T$.
+
+\begin{lemma}[Path bound]\label{lem:path}
+For distinct $i,j$ take $k$ common neighbors in $T$. If $d$ is
+the sum of lower endpoints on the $2k$ incident paths' edges, then
+\[
+ t_{ij}\ge\frac{d^2}{2k(1+(k-1)b)}-1 .
+\]
+\end{lemma}
+\begin{proof}
+Let $z$ be the sum of the common neighbors. Then
+$(x_i+x_j)\cdot z\ge d>0$ and
+$\norm z^2\le k(1+(k-1)b)$. Apply Cauchy--Schwarz.
+\end{proof}
+
+\subsection{The rank-three inequality}
+For a pair write $e$ for its mesh indicator, $c$ for its number of common
+mesh neighbors and $d_i,d_j$ for its mesh degrees. Among the twenty
+third labels, the numbers with zero, one or two of the other edges
+present are
+\[
+ (20-d_i-d_j+2e+c,\ d_i+d_j-2e-2c,\ c).
+\]
+Consequently the transfers of polynomial shares and triple error terms
+in Section~\ref{sec:positive} can be collected by pair type
+$\nu=(e,c,d_i,d_j)$. Use the ordinary determinant on triples, except
+on a three-edge triple where Lemma~\ref{lem:height} supplies the
+shifted determinant. On that triple allow one weak side and require the
+other two products to be at least $a$. By symmetry any side can be
+the designated one.
+
+The stationary calculation in \cert{spectral/verify.py} verifies a
+constant $B$ and univariate polynomials $p_\nu$ such that
+\begin{equation}\label{eq:base}
+ E-U\ \ge\ B+\sum_{i<j}p_{\nu_{ij}}(t_{ij}).
+\end{equation}
+The same calculation applies to every labelling of a given degree and
+incidence type. In particular it uses no assumption that $W$ is empty.
+For the detailed distribution of the coefficients, including the
+degree-dependent extension of the $k=0$ squares, see
+\cert{spectral/README.md}.
+
+Let $\eta>0$. On a pair interval let $m_\nu(x)$ be a lower bound for
+the minimum of $p_\nu(t)/\eta-t^2+2xt$. In the following comparison
+$C$ denotes the $22\times22$ Gram matrix of the points.
+For any real symmetric $Z$ and scalar $\sigma$, summing the inequalities
+gives
+\begin{align}
+ (E-U)/\eta\ &\ge B/\eta+\sum_{i<j}m_{\nu_{ij}}(Z_{ij})
+                  +\tr Z-11+22\sigma\notag\\
+ &\hspace{16mm}+\tfrac12\norm{C}_F^2-\ip{Z+\sigma I}{C} .\label{eq:rank}
+\end{align}
+The inner product here is the Frobenius one. For the eigenvalues
+$\lambda_1\ge\lambda_2\ge\cdots$ of $Z+\sigma I$, the last line is at least
+\[
+ -\tfrac12\sum_{j=1}^3\max(0,\lambda_j)^2 .
+\]
+Indeed $C$ is positive semidefinite of rank at most three. Apply the
+trace inequality, then minimize three independent scalar quadratics
+on the nonnegative half-line. A positive final result is impossible.
+
+For clarity, the eigenvalue bound in this test does not require trusting
+a numerical eigensolver. For a matrix $V$ of proposed eigenvectors as
+rows, form $M=VV^T$, $D=V(Z+\sigma I)V^T$ in scaled integer arithmetic.
+Set
+\[
+ r_0=\min_i\Big(M_{ii}-\sum_{j\ne i}|M_{ij}|\Big),\qquad
+ b_i=D_{ii}+\sum_{j\ne i}|D_{ij}|.
+\]
+Require $r_0\ge1/2$. Then $M\succeq r_0 I$ and $D\preceq\diag(b_i)$.
+The min--max principle applied after the invertible substitution $V^T$
+bounds the positive parts of the three eigenvalues by the three largest
+$\max(0,b_i)/r_0$. Upper rounding of these ratios is safe in the
+subtraction. The scalar minima use rational lower supports obtained
+from the Bernstein coefficients on a chord or product grid. The first
+pass takes $\eta=1/250$ and the second $\eta=1/292$.
+
+\subsection{Constraints on insertions}
+Let $W_i$ be the set of neighbors joined to $i$ by inserted edges,
+and $r_i=|W_i|$. Each admissible choice gives degree $D_i-r_i$
+in the contact graph. In addition to the local restrictions of
+Lemma~\ref{lem:tri}, no two members of $W_i$ are adjacent in $T$,
+since every three-cycle is a face. In particular
+\[
+ \sum_i r_i=2|W|\le12,\qquad
+ \sum_i\one_{\{D_i-r_i\in\{4,7\}\}}\le5
+\]
+with four in place of five when $\sum_i r_i\le2$. Consider an edge with
+two alternative lower minima $s_e$ and $w_e$ according as it is a
+contact or inserted, respectively. For consistent choices its contribution
+to the sum over edges can be written using
+\[
+ \sum_{e\in T}s_e+\tfrac12\sum_i\sum_{j\in W_i}(w_{ij}-s_{ij}).
+\]
+Minimizing this expression independently over admissible stars, retaining
+the global count constraints, relaxes consistency and can only decrease the
+minimum. A finite convolution over vertices implements the minimum. The
+second rank pass \cert{finish/star.cpp} keeps the better of this bound and
+the one with no insertion decisions.
+
+\subsection{The census}\label{sec:census}
+Use the unlabelled triangulation generator \texttt{plantri}~5.8
+\cite{plantri}, with four-connectivity and the filters of
+Lemma~\ref{lem:tri}. The filter is applied at the final level. The
+coverage assumption on the generator is stated in
+Section~\ref{sec:verification}. Its eight disjoint residue classes
+produce $62\,083\,314$ surviving triangulations.
+The first rank comparison excludes $61\,968\,551$, leaving $114\,763$.
+The second excludes $16\,481$, leaving $98\,282$. Each such mesh now has
+two possibilities, $W=\varnothing$ and $W\ne\varnothing$. The very same
+graph can appear in both streams. One must finish both branches.
+
+\section{Screening the two branches}\label{sec:reduction}
+
+\subsection{All contacts}
+If $W$ is empty, the contact graph is a triangulation. Its nonedges have
+product below $.470$, since otherwise a further edge could be drawn
+without crossings by Certificate~\ref{cal:products}, contrary to maximal
+planarity. Use the degree and count bounds with $m=60$. The reference
+case is identified by an explicit isomorphism and is covered by
+Certificate~\ref{cal:ref}. There are $22\,473$ other possible meshes.
+A stronger rank comparison leaves $21\,575$.
+
+One subsequent inequality works for arbitrary matrices $Z_j\succeq0$,
+$j=1,\ldots,7$. For chord intervals $I_{ik}$ the addition formula gives
+\[
+ E\ \ge\ -\sum_{j=1}^7\tr Z_j+
+ \sum_{i<k}\min_{s\in I_{ik}}
+ \left(\frac1s-2\sum_{j=1}^7 (Z_j)_{ik}P_j(1-s^2/2)\right).
+\]
+On each closed subinterval, multiply by $s$ and form the Bernstein
+coefficients of numerator and denominator at a common degree.
+The denominator coefficients are positive, so the ratio lies between
+the extremal coefficient ratios. Further splits of the product ranges
+are valid when both children are covered. The ordered lists from
+\cert{sieve/README.md} decrease to $833$, $99$ and $63$.
+A whole-graph inequality in \cert{endgame/README.md} leaves $62$.
+
+The remaining graph covers combine these bounds with the signed angle
+and moment comparisons below. The stages in
+\cert{next/strong/README.md} and \cert{next/strong/additional/README.md}
+leave one final all-contact graph. Its degree-eight exclusion is in
+\cert{fourth/later/README.md}. This graph also occurs as row 264 in
+the other branch. The all-contact result alone makes no assertion
+about its nonempty markings.
+
+\subsection{At least one insertion}
+For any nonempty marking, let $h_{jk}$ count the common mesh neighbors
+of $j,k$ that are lost as common contacts. Each common neighbor $i$
+contributes once if $j\in W_i$ or $k\in W_i$. If both occur it still
+contributes only once. Thus a price on $h_{jk}$ in the pair contribution
+can be canceled exactly in the sum of the star contributions.
+Analogous directed prices match the two weak-edge flags. Adding these
+identities and taking separate lower minima over pairs and stars is valid
+for every consistent assignment. The graph indicator sums also give
+$2\le\sum_i r_i\le12$ and the preceding defect bound.
+The price ledger is in \cert{families/README.md}.
+
+We summarize this branch in Table~\ref{tab:meshes}. The counts after
+$16\,060$ use persistent identifiers, namely the zero-based row indices
+in \cert{families/weak-open.g6}. An entry counts a completed mesh and
+the still admissible choices of its insertion set as one record.
+
+\begin{table}[ht]
+\caption{Successive sizes of the nonempty-insertion stream.}\label{tab:meshes}
+\centering\small
+\begin{tabular}{@{}rl@{}}
+\toprule
+Remaining & Comparison\\
+\midrule
+$98\,282$ & Common input of the two branches\\
+$20\,539$ & Pair and star prices\\
+$16\,060$ & Further proposals for the same comparison\\
+$5\,726$ & Stationary polynomial added to the labelled comparison\\
+$361$ & Oriented face coordinates, angle sums and supporting planes\\
+$166$ & Closed intervals and marking subdivisions\\
+$160$ & Conditional moment comparisons\\
+$60$ & One hundred four-label exclusions\\
+$59$ & First-occupied-orbit cover on the reference triangulation\\
+$47,\ 42,\ 36$ & Three supplements of twelve, five and six exclusions\\
+$9$ & Further four-point comparisons\\
+$4$ & Five exclusions using joint face information and higher degree\\
+$1$ & Complete removal of rows 455, 262 and 12279\\
+$0$ & The two markings on row 264\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Face information}
+For an edge $AB$ let $C,D$ be the opposite vertices on its two faces.
+Use coordinates in the directions of $A+B$, $A-B$ and the normal
+toward $C$. With $t=A\cdot B$, $u=A\cdot C$, $v=B\cdot C$ and
+$\Delta=1+2tuv-t^2-u^2-v^2$ the coordinates of $C$ are
+\[
+ C=\left(\frac{u+v}{\sqrt{2+2t}},\
+          \frac{u-v}{\sqrt{2-2t}},\
+          \sqrt{\frac{\Delta}{1-t^2}}\right).
+\]
+Those of $D$ have the opposite last sign. For freely chosen vectors
+$a_0,b_0$, the inequality
+\[
+ a_0\cdot(C+D)+b_0\cdot(C-D)
+ \le \norm{a_0}\sqrt{2+2C\cdot D}+\norm{b_0}\sqrt{2-2C\cdot D}
+\]
+couples two triangles at the cost of two three-variable functions and
+one univariate function. The face calculation in \cert{next/charts/README.md}
+bounds these functions by directed polynomial enclosures.
+
+At a vertex of a face, if the opposite product is $x$ and its two
+incident products are $y,z$, the spherical angle is
+\[
+ \theta=\arccos\frac{x-yz}{\sqrt{(1-y^2)(1-z^2)}}.
+\]
+At each vertex the incident angles sum to $2\pi$. On an inserted side
+$AB$ one also has
+\begin{equation}\label{eq:delaunay}
+ \sum_{F\supset AB}(\alpha_F+\beta_F-\gamma_F)\ge0,
+\end{equation}
+where $\gamma_F$ is opposite $AB$. To see this, write
+$S_F=\alpha_F+\beta_F+\gamma_F-\pi$ for the spherical excess.
+The half-area formula and the cosine rule give
+\[
+ \cot(\gamma_F-S_F/2)=(1+t-u-v)/\sqrt{\Delta}.
+\]
+The two arguments lie in $(0,\pi)$. Their cotangents are the slopes of
+Lemma~\ref{lem:height} divided by the common positive factor
+$\sqrt{(1-t)/2}$. The nonnegative slope sum thus says that the arguments
+sum to at most $\pi$, proving \eqref{eq:delaunay}.
+
+The checker uses six one-sided degree-four polynomial supports,
+one per sign in each of the cases of no weak side, a weak opposite
+side and a weak incident side. In particular, if $L_{s,F}\le s\theta_F$
+for $s=\pm1$ and $\pi_s\ge s\pi$, then
+$2\pi_s-\sum L_{s,F}\ge0$. Use the negative supports at the two
+endpoints and the positive support at the opposite vertex in
+\eqref{eq:delaunay}, negate their sum, and obtain another nonnegative
+form. The polynomial checks are described in \cert{third/CONDITIONAL.md}.
+
+\section{Labelled moments and the last combinatorial reduction}\label{sec:moments}
+
+\subsection{A general comparison}
+Suppose an edge assignment and the current product bounds are feasible.
+Take a uniform random relabelling under any verified graph subgroup
+preserving the hypotheses. Always relabel the indicators together with
+the vectors. Energy does not change. This permits an expectation
+calculation without assuming symmetry of the original tuple.
+
+For a pair interval $[l_e,h_e]$, put $m_e=(l_e+h_e)/2$,
+$s_e=(h_e-l_e)/2$, and $z_e=(t_e-m_e)/s_e$. With $T_j$ the Chebyshev
+polynomials, independent moments may be taken to be expectations of
+products $\prod T_{j_e}(z_e)$, optionally multiplied by an event
+indicator. They have absolute value at most one. Repeated coordinates
+can be collected using
+\[
+ T_i T_j=(T_{i+j}+T_{|i-j|})/2.
+\]
+Pair and triple occurrences are transported to their orbit representatives,
+with the same reordering applied to the polynomial indices. Copies of
+some mixed moments may remain independent. This relaxation retains
+every realization.
+
+Here is the arithmetic rule used at the end of the argument. Write
+the pair potential as
+\[
+ f(m_e+s_e z)=(2-2m_e)^{-1/2}(1-\alpha z)^{-1/2},
+ \qquad \alpha=s_e/(1-m_e)<1 .
+\]
+The odd Taylor truncation through degree $99$ is a lower bound because
+the derivative of order $100$ is positive. Its value is positive on the
+interval, as one sees for $z<0$ by grouping consecutive even and odd
+terms. Round the prefactor down by an integer square root, expand in
+Chebyshev polynomials and move the absolute sum of omitted coefficients
+to the loss. This gives a degree-$19$ minorant. For the double
+insertion also charge coefficients $18,19$, using only degree $17$.
+
+For a nonnegative weight $w$ and a polynomial vector $v$,
+$\E[wvv^T]\succeq0$. The same holds for a position or cross-product
+Gram matrix tensored with $wvv^T$ before taking expectation.
+Subtract the contractions of these forms with integer factors
+$Y_jY_j^T/2^{2b_j}$. Include also the applicable signed scalar tests.
+After all the identities and exact cancellations the result is
+\begin{equation}\label{eq:certificate}
+ E\ \ge\ c_0+\sum_\nu c_\nu M_\nu
+ \ \ge\ c_0-\sum_\nu |c_\nu|.
+\end{equation}
+All $M_\nu$ on the right are free normalized moments. The last inequality
+is evaluated over the rationals. A numerical optimizer may propose the
+factors. Feasibility of its primal variables is immaterial.
+
+\subsection{Four labels}
+Consider the four points numbered $0,1,2,3$ on two triangles with common
+edge $01$. Let $G_4$ be their position Gram matrix and set
+\[
+ K_{ij,kl}=(G_4)_{ik}(G_4)_{jl}-(G_4)_{il}(G_4)_{jk},
+ \qquad i<j,\ k<l .
+\]
+The matrix $K$ is the Gram matrix of their six cross products.
+Both matrices are positive semidefinite and $\det G_4=0$. One
+four-label coefficient is eliminated by this last identity before
+applying \eqref{eq:certificate}. The two oriented volumes across $01$
+have opposite signs and squared magnitude greater than $.047$ by
+the face boxes. The ordinary face determinant is separately concave,
+so it suffices to check corners. Thus $(\operatorname{adj}G_4)_{23}
+\ge .047$.
+
+On the insertion event the quadrilateral is convex. The intersection
+of its diagonals gives a linear dependence with coefficients
+$w_0,w_1<0<w_2,w_3$. Scale it by the minors so
+$\operatorname{adj}G_4=ww^T$. Taking the dot product with the unit
+normal of $012$ at positive height $d$ gives
+$\sum_i w_i=w_3(1-n\cdot x_3/d)\ge0$.
+Consequently the signed row sums
+\[
+  \sigma_i\sum_j(\operatorname{adj}G_4)_{ij}\ge0,
+  \qquad \sigma=(-1,-1,1,1),
+\]
+remain nonnegative when multiplied by any endpoint weight $1\pm z_e$.
+Two further valid inequalities are
+\[
+  \sum_{i=0}^1\sum_{j=2}^3 t_{ij}\le 513/256+2t_{01},\qquad
+  t_{23}\le 9/32+(15/32)t_{01}.
+\]
+For their scalar proofs using the supporting plane see
+\cert{geometry/README.md} and \cert{next/spectral/README.md}.
+
+\subsection{How to exclude whole families}
+Before the marking is fixed, partition the edge measure into its
+insertion event and its three contact events with zero, one or
+two adjacent faces containing another insertion. The corresponding
+product intervals are $[\ell,a]$, $[a,b]$, $[.515,b]$ and $[.626,b]$.
+These are event-specific bounds and may overlap.
+For any polynomial of degree at most four, write $M,W,S_0,S_1,S_2$
+for its total and four partial expectations. The face measures provide
+the sum $R$ over occurrences of a different insertion. Then
+\[
+ S_1=R-2S_2,\qquad S_0=M-W-R+S_2.
+\]
+This shares the same flag across the two faces. Higher moments on each
+state can be transported by affine changes of Chebyshev coordinates.
+The four-point test likewise splits into the insertion measure and its
+complement. The determinant identity holds separately in each.
+
+Let $L$ be a set of required insertions, $B_0$ a set of required contacts,
+and $S$ a set in which at least $k$ insertions are required. The averaging
+subgroup must preserve these three sets. For insertion probabilities
+$m_e$ and nonnegative prices $p,q$,
+\[
+ E+p\sum_{e\in L}(1-m_e)+q\left(k-\sum_{e\in S}m_e\right)\le E.
+\]
+A lower bound above $U$ on the left excludes this labelled branch.
+Its images under the full graph group are excluded as well.
+Such a certificate can use earlier contact restrictions only on
+branches where they are established. The verifier
+\cert{sparse22/replay.py} checks these dependencies in layers.
+In the special case where the status of every edge is known, moments
+of impossible states vanish exactly. In particular the last
+singleton exclusion at $(3,11)$ removes $2115$ such moment charges
+and gives $E\ge185.2876392022216475$.
+
+\subsection{The two markings}\label{sec:two}
+After removing mesh 455 with one comparison, the restrictions leave
+three meshes. On 262 one must take at least one insertion in each
+of two pairs, with at most three in their union. The involution
+swaps both pairs. This gives four orbits. On 264 three pairs
+can each contribute at most one insertion, and a fourth edge is
+fixed. The identity polynomial for nonempty sets, by number of
+insertions, is $(1+t)(1+2t)^3-1$. Only the lone fixed edge is fixed
+as a nonempty marking by the involution. This gives $27$ orbits.
+On 12279 the eligible edges form two six-edge trees. The labelled
+generating polynomial is
+\[
+ -1+\sum_{j=0}^3 \binom4j t^j\big(1+8t+(16-j)t^2\big).
+\]
+Indeed four distinguished positions permit up to three insertions,
+and two further types permit at most one each. With $j$ distinguished
+positions taken, $j$ of the sixteen ways to add both other types
+would leave a vertex of degree three. The three nonidentity elements
+each fix two pairs of distinguished positions. The orbit count is
+$(346+3\cdot2)/4=88$. Full details are in \cert{sparse22/README.md}.
+
+Thus one has $4+27+88=119$ marking orbits at this stage.
+The $32$ comparisons in \cert{sparse22/cover.tsv} exclude a total
+of $117$ orbits. Here indices refer to the order \emph{within} each
+mesh. The only possible completion left is 264. Write
+\[
+                A=(3,11),\qquad B=(8,15).
+\]
+Its remaining markings are $\{B\}$ and $\{A,B\}$ up to relabelling.
+Equivalently the true contact graph contains the same $58$ edges
+in both cases. In these labels the reference has those $58$ contacts
+and also $A$ and $(7,16)$. The only undecided contact is $A$.
+The two possible insertions occupy disjoint quadrilateral faces.
+The label numbers here and in the final calculation refer to the
+mesh. They are independent of the order of coordinates in Table~\ref{tab:spectrum}.
+
+
+\section{Ten closed-box comparisons}\label{sec:final}
+
+In either marking all other mesh edges are contacts. Thus on each face
+the indicator is known, and each patch has a single measure. Use
+$[\ell,a]$ on inserted edges, $[r,b]$ on the sides of each empty cell
+and $[a,b]$ on the other contacts. For a nonmesh pair count common
+neighbors in the actual contact graph for the upper endpoint and
+apply Lemma~\ref{lem:path} to paths in the completed mesh for the
+lower endpoint. The asymmetric use of the two graphs saves information
+on both sides.
+
+\subsection{The common tests}
+In each comparison use the pair-energy minorant above. On every
+normalized pair coordinate $z$ apply the two moment tests with
+endpoint weights $1\pm z$ and basis $T_0,\dots,T_{L-1}$.
+Also test the Legendre matrices through degree $L$.
+Take $L=10$ with one insertion and $L=9$ with two.
+For the rooted matrices of \eqref{eq:root}, retain just the mesh
+neighbors of each center. At angular order $k$ use degrees at
+most $D/2-k$ and keep the constant only once at order zero.
+
+Only triples containing at least two mesh edges require triple
+matrix tests. Use all normalized tensor Chebyshev monomials through
+total degree $D/2$ with unit weight, $D/2-1$ with each endpoint
+weight, and $D/2-2$ with the ordinary Gram determinant. On a face
+use also the determinant of
+$(G_F-h^2\one\one^T)/(1-h^2)$ with the latter degree bound.
+The signed angle tests use the now known state and the transformed
+basis of each box.
+
+On the two incident faces of every edge, form the four-label
+matrices of Section~\ref{sec:moments}. Let $v$ consist of the constant
+and the six normalized coordinates and let $u$ contain all monomials
+through total degree two. Besides the sign and rank tests, use
+\[
+ uu^T,\qquad
+ (1-z_e^2)vv^T,\qquad
+ K\otimes vv^T,\qquad
+ (1\pm z_e)G_4\otimes vv^T .
+\]
+On each inserted event include the supporting-plane and diagonal
+inequalities. Share moments with the faces through degree four
+and with other triples through degree two. All these forms are
+pointwise valid, so they remain positive semidefinite in expectation.
+
+\subsection{One insertion}
+Let $W=\{B\}$. This is the $59$-contact case. Put
+\[
+ x=t_{3,11},\quad y=t_{11,19},\quad p=t_{0,6},\quad q=t_{6,13}.
+\]
+The following permutation preserves the mesh and the marking.
+\[
+ (0\ 13)(1\ 14)(2\ 20)(3\ 19)(4\ 12)(8\ 15)(9\ 21)(10\ 18).
+\]
+Its action on these four products is $(x,y,p,q)\mapsto(y,x,q,p)$.
+In particular, one may exchange the entries of the two pairs
+\emph{simultaneously}.
+
+\begin{proposition}\label{prop:single}
+The one-insertion case is impossible for a global minimizer.
+\end{proposition}
+\begin{proof}
+Put $s=.560$. When $x,y\ge s$, make no further cut.
+When $x,y\le s$, the involution remains available. It reduces
+the ordered alternatives for $p,q$ at $s$ to three.
+In the mixed case arrange $x\le s\le y$. This has used the
+involution, so we retain all four alternatives at the separate
+cuts $.552$ for $p$ and $.581$ for $q$.
+
+\begin{table}[ht]
+\caption{Certified floors in the one-insertion case. The names are
+the stems of the factor files.}\label{tab:one}
+\centering\small
+\begin{tabular}{@{}llcll@{}}
+\toprule
+$x,y$ & $p,q$ & $D$ & Witness & Lower bound\\
+\midrule
+$x,y\ge s$ & unrestricted & 6 & \smallid{hi} & 185.2876713795809240\\
+$x,y\le s$ & $p,q\le s$ & 6 & \smallid{L06} & 185.2884588521840542\\
+$x,y\le s$ & $p\le s\le q$ & 6 & \smallid{M06} & 185.2876450505785061\\
+$x,y\le s$ & $p,q\ge s$ & 8 & \smallid{hh8} & 185.2879603497218297\\
+$x\le s\le y$ & $p\le.552,\ q\le.581$ & 6 & \smallid{mm0} & 185.2876468678684042\\
+$x\le s\le y$ & $p\le.552,\ q\ge.581$ & 6 & \smallid{mm1} & 185.2878007779560725\\
+$x\le s\le y$ & $p\ge.552,\ q\le.581$ & 6 & \smallid{mm2} & 185.2878675219360349\\
+$x\le s\le y$ & $p\ge.552,\ q\ge.581$ & 6 & \smallid{mm3} & 185.2879082602415660\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rational comparisons in \cert{finish22/verify.py} give the
+downward-rounded values in Table~\ref{tab:one}. In deriving any one
+comparison, average only over the subgroup preserving each interval.
+Afterwards the implication can also be used on its image under the
+involution. All endpoints are included. The separate Cartesian
+check \cert{finish22/cover.py} finds a containing certified box for
+each of the $64$ elementary closed cells. The least bound is
+$185.2876450505785061>U$.
+\end{proof}
+
+\subsection{Two insertions}
+Let $W=\{A,B\}$. This is the $58$-contact case.
+For a root $v$, let $u_i=t_{vi}$ including $u_v=1$.
+One can add two matrix tests of orders $22$ and $21$,
+\begin{equation}\label{eq:projections}
+ (u_i u_j)_{i,j=0}^{21}\succeq0,\qquad
+ (t_{ij}-u_i u_j)_{i,j\ne v}\succeq0.
+\end{equation}
+The first is the Gram matrix of the components along $x_v$.
+The second is the Gram matrix of the projections perpendicular to
+$x_v$, omitting the zero vector at $v$. There are $44$ tests in
+all. Use the same mixed product in both matrices. If the three
+labels do not have a stored mixed moment, a new variable common to
+these two matrices suffices, with absolute value at most one.
+
+\begin{proposition}\label{prop:double}
+The two-insertion case is impossible for a global minimizer.
+\end{proposition}
+\begin{proof}
+Use $D=8$, the additional matrices \eqref{eq:projections} and the
+identity subgroup. The product $p=t_{0,6}$ belongs to $[.475,.795]$.
+The two tests of \cert{double22/verify.py} give
+\begin{align*}
+ .475\le p\le .550 &\ \Longrightarrow\ E\ge185.2876871715395050,\\
+ .550\le p\le .795 &\ \Longrightarrow\ E\ge185.2880082220720764 .
+\end{align*}
+These closed intervals cover the entire range. Both bounds exceed $U$.
+\end{proof}
+
+Propositions~\ref{prop:single} and \ref{prop:double} exhaust the
+nonempty branch. Together with the all-contact calculation and
+Lemma~\ref{lem:local}, this completes the argument for
+Theorem~\ref{thm:main}. The strict margin in Table~\ref{tab:one}
+applies to the specified cases only. There is no uniform positive
+gap between the candidate and all noncongruent configurations,
+since arbitrarily small perturbations are possible.
+
+\section{Verification and assumptions}\label{sec:verification}
+
+The finite statements of this argument are supplied as executable
+comparisons. The supporting repository is
+\begin{center}
+\repo .
+\end{center}
+The \texttt{Certificates} directory contains the arithmetic code, input
+data, intermediate graph streams, witness matrices and verification
+records. The reader can reproduce the following levels from the
+repository root.
+\begin{itemize}
+\item \texttt{bash replay.sh --inventory} checks file identities,
+graph actions and finite branch coverage. It gives no energy bound.
+\item \texttt{bash replay.sh --last} assumes the two-marking reduction.
+It verifies the reference spectrum and the ten final comparisons.
+\item \texttt{bash replay.sh --direct} evaluates the same ten
+comparisons by separate moment assembly and integer matrix products.
+The primary and secondary methods share mathematical assumptions,
+the signed angle tables and graph data. The choice of determinant
+pivot can change the final absolute coefficient charge.
+\item \texttt{bash replay.sh --full} starts with the analytic
+prerequisites, regenerates the graph census and runs the graph
+screens, the stored comparisons and the final two covers.
+\end{itemize}
+The complete list of intermediate entry points is in
+\cert{README.md}. Checkpoints are meaningful only with their stated
+starting assumptions.
+
+The finite audit in \cert{verification/endgame.py} starts from the
+nine-mesh list, reads the hypotheses of $100$ comparisons, and
+computes the label permutations directly from the triangular faces.
+It propagates forced contacts before enumerating subsets of the
+remaining positions. This gives three labelled markings on row 264,
+two of which are related by the involution of Section~\ref{sec:final}.
+For each coordinate of a final box, the audit tests each cut endpoint
+and a point strictly between successive endpoints. Membership in
+a closed box is constant on each of the resulting strata. This
+checks the logical coverage separately from the arithmetic of the
+certificates.
+
+The computational assumptions include the exhaustive generation of
+unlabelled 4-connected sphere triangulations by the pinned
+\texttt{plantri}~5.8 distribution, the implementations of the filters
+and verifiers, and the correctness of their integer, rational and
+outward-rounded interval arithmetic. The generator is used with the
+four-connectivity option and eight residue classes. The degree filter
+is part of the mathematical reduction in Lemma~\ref{lem:tri}.
+Code using floating point to find a proposed witness is separated from
+the arithmetic used to accept it. Residual lists are checked against
+the stored streams. An unexplained difference invalidates the use
+of the next checkpoint. The verification record is in
+\cert{verification/README.md}.
+
+The proof is computer-assisted. The local and global implications
+and their implementations are open to independent checking. In
+particular, running a checker twice does not by itself establish
+the correctness of the checker. The method draws on the earlier
+Thomson computations in \cite{t15,t16,t18}. The accompanying notes
+identify the inherited routines and the changes specific to $N=22$.
+
+\begin{thebibliography}{9}
+\bibitem{cohnwoo} H. Cohn and J. Woo,
+Three-point bounds for energy minimization,
+\textit{J. Amer. Math. Soc.} \textbf{25} (2012), 929--958.
+\href{https://arxiv.org/abs/1103.0485}{arXiv:1103.0485}.
+\bibitem{plantri} G. Brinkmann and B. D. McKay,
+Fast generation of planar graphs,
+\textit{MATCH Commun. Math. Comput. Chem.} \textbf{58} (2007), 323--357.
+See also the \href{https://users.cecs.anu.edu.au/~bdm/plantri/}{plantri distribution}.
+\bibitem{t15} L. Liehr, \emph{The Thomson problem for 15 points},
+\href{https://github.com/lukasliehr/Thomson-15-Points}{project repository}.
+\bibitem{t16} L. Liehr, \emph{The Thomson problem for 16 points},
+\href{https://github.com/lukasliehr/Thomson-16-Points}{project repository}.
+\bibitem{t18} \emph{The Thomson problem for 18 points},
+\href{https://github.com/lukasliehr/Thomson-22-Points/blob/main/Certificates/refs/T18/AnalyticArguments/PROOF.md}{archived analytic argument}.
+\end{thebibliography}
+\end{document}

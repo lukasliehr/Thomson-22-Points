@@ -1,0 +1,13 @@
+mesh 262 group 2 survivors []
+mesh 264 group 2 survivors [[(3, 11), (8, 15)], [(8, 15)], [(8, 15), (11, 19)]]
+PASS [(3, 11), (8, 15)] 5 open cells and boundary strata
+PASS [(8, 15), (11, 19)] 5 open cells and boundary strata
+PASS [(8, 15)] 2025 open cells and boundary strata
+mesh 454 group 1 survivors []
+mesh 455 group 2 survivors []
+mesh 5997 group 2 survivors []
+mesh 10154 group 2 survivors []
+mesh 12272 group 1 survivors []
+mesh 12279 group 4 survivors []
+mesh 12280 group 1 survivors []
+PASS branch logic conditional on the arithmetic tests.
