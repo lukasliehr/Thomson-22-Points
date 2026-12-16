@@ -1,0 +1,9 @@
+# Discovery sources
+
+The checks used for the current result are listed in the [handoff](../HANDOFF.md). This directory keeps the smaller experimental programs that may help with the remaining families. These proposals do not establish any of the exclusions.
+
+* [graphs](graphs/) contains the graph search that led to the coordinate diagrams. The input of the older discovery program predates the last exclusions. The current finite checks take *explicit* permutations and do not require any graph optimizer. The labelling generator [make.py](graphs/make.py) writes a directory named `labels` under the working directory. Use a disposable working directory when regenerating labels. [shapes.py](graphs/shapes.py) and [test.py](graphs/test.py) give tools for enumerating simultaneous diagonal replacements, with a final graph isomorphism test.
+* [proposals](proposals/) includes a trial disintegration of a four-label patch by weakness of the central edge, tensor forms and force approximations. The exact checker would need corresponding new tests before these ideas could supply proof. Their imports expect `third`, `third/cones` and `next/hybrid` on the Python path and compiled solver libraries in the working directory. The regular, supported route uses [run4.sh](../third/run4.sh) instead.
+* Additional historical experiments are in [experiments](../experiments/), [next/spin](../next/spin/) and [next/zonal](../next/zonal/). They may depend on the directory layout of the discovery runs. The [angle](../next/geometry/README.md), [oriented-state](../next/spectral/README.md) and [conditional wheel](../third/wheel/README.md) comparisons have their own proof data. Their exclusions overlap the main route. The top-level replay omits all three.
+
+Never add counts reported by these separate searches to the main total. Check a fresh witness against the exact row and compare the resulting set of labels.

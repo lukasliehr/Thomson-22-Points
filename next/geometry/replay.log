@@ -1,0 +1,5 @@
+PASS at most three quadrilaterals at contact degree five
+PASS rebuilt tensor tables and matched stationary polynomial digests
+PASS input 5726 excluded 4823 first and extended [2797, 2026] remaining 903
+Smallest checked comparison 814903223745595/4398046511104 minimum margin 1705471189343/343597383680000000
+SHA256 left.txt b9cd5a467fb8f1bf89ee44c3395a759fbe9dcdc9a3ff0887a5930e71503fe81c

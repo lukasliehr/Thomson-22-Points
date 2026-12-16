@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconstructing 22 points</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 4vw;max-width:1220px;color:#172e3c;background:#f6f7f7;font:16px/1.53 system-ui,sans-serif}
+header{color:#006754;letter-spacing:.14em;font-size:12px;font-weight:700}h1{font:normal clamp(30px,4vw,47px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:10px 0}
+main{display:grid;grid-template-columns:1.75fr 1fr;gap:26px;margin:26px auto}figure,article{margin:0;border:1px solid #dfe4e6;background:white;padding:18px;border-radius:12px}
+article{padding:24px}svg{width:100%;display:block}.edge{fill:none;stroke-width:3}.known{stroke:#007b72}.derived{stroke:#7d8b98;stroke-dasharray:6 5;stroke-width:2}.inactive{stroke:#dbe2e4;stroke-width:2}.current{stroke:#c25205;stroke-width:4}
+circle{fill:white;stroke:#25435a;stroke-width:1.65}text{fill:#162d40;font:600 12px system-ui;text-anchor:middle}.new circle{fill:#ffe4a8;stroke:#c25205;stroke-width:2}.base circle{fill:#d7f0eb;stroke:#007b72;stroke-width:2}
+figcaption{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;font-size:13px;margin:12px 0}figcaption span:before{content:'';display:inline-block;width:25px;border-top:3px solid #007b72;margin:0 6px 4px 0}
+figcaption span+span:before{border-top:2px dashed #7d8b98}label{color:#006754;font-weight:650}h2{font:normal 28px Georgia;margin:12px 0}.bar{display:flex;gap:8px;align-items:center;margin:15px 0}input{width:100%;accent-color:#007b72}
+button{color:#163d4b;border:1px solid #b6c8c9;background:#fff;border-radius:6px;padding:8px 11px;font-size:14px;cursor:pointer}button:disabled{opacity:.35}button:hover{background:#e8f4f3}#result{min-height:145px;margin-top:24px;padding-top:18px;border-top:1px solid #dce5e7}small{display:block;color:#546576}#stats{font-weight:600;color:#007b72}
+@media(max-width:820px){main{grid-template-columns:1fr}#result{min-height:unset}figure{padding:5px}}
+</style>
+<header>THOMSON PROBLEM &nbsp; / &nbsp; N = 22</header>
+<h1>Reconstructing the sphere from 41 products</h1>
+<p>One order works for the tetrahedral candidate and all 47 unresolved meshes in this checkpoint.</p>
+<main><figure><svg viewBox="0 0 700 610" role="img" aria-label="Common plane graph on 22 numbered vertices" xmlns="http://www.w3.org/2000/svg"><g>
+<polygon fill="#eef1f4" points="503,216 397,175 366,247 434,272"/>
+<polygon fill="#eef1f4" points="504,301 430,310 413,384 485,402"/>
+<polygon fill="#eef1f4" points="485,402 325,439 190,582 510,582"/>
+<polygon fill="#eef1f4" points="289,153 30,305 218,300 317,230"/>
+<polygon fill="#eef1f4" points="313,275 218,300 212,388 298,316"/>
+<polygon fill="#eef1f4" points="368,284 298,316 212,388 325,439 413,384 430,310"/>
+<polygon id="focus" points="" fill="#ffdf91"/>
+<polyline data-k="5" points="503,216 434,272" class="edge known"/>
+<polyline data-k="4" points="503,216 504,301" class="edge known"/>
+<polyline data-k="3" points="503,216 670,305" class="edge known"/>
+<polyline data-k="1" points="503,216 510,28" class="edge known"/>
+<polyline data-k="1" points="503,216 397,175" class="edge known"/>
+<polyline data-k="5" points="434,272 504,301" class="edge known"/>
+<polyline data-k="21" points="434,272 366,247" class="edge derived"/>
+<polyline data-k="7" points="434,272 368,284" class="edge known"/>
+<polyline data-k="6" points="434,272 430,310" class="edge known"/>
+<polyline data-k="4" points="504,301 670,305" class="edge known"/>
+<polyline data-k="6" points="504,301 430,310" class="edge known"/>
+<polyline data-k="8" points="504,301 485,402" class="edge known"/>
+<polyline data-k="3" points="670,305 510,28" class="edge known"/>
+<polyline data-k="8" points="670,305 485,402" class="edge known"/>
+<polyline data-k="9" points="670,305 510,582" class="edge known"/>
+<polyline data-k="0" points="510,28 397,175" class="edge known"/>
+<polyline data-k="10" points="510,28 190,28" class="edge known"/>
+<polyline data-k="2" points="510,28 289,153" class="edge known"/>
+<polyline data-k="12" points="397,175 366,247" class="edge known"/>
+<polyline data-k="2" points="397,175 289,153" class="edge known"/>
+<polyline data-k="11" points="397,175 317,230" class="edge known"/>
+<polyline data-k="21" points="366,247 368,284" class="edge derived"/>
+<polyline data-k="12" points="366,247 317,230" class="edge known"/>
+<polyline data-k="13" points="366,247 313,275" class="edge known"/>
+<polyline data-k="7" points="368,284 430,310" class="edge known"/>
+<polyline data-k="21" points="368,284 313,275" class="edge derived"/>
+<polyline data-k="14" points="368,284 298,316" class="edge known"/>
+<polyline data-k="21" points="430,310 413,384" class="edge derived"/>
+<polyline data-k="9" points="485,402 510,582" class="edge known"/>
+<polyline data-k="20" points="485,402 413,384" class="edge known"/>
+<polyline data-k="21" points="485,402 325,439" class="edge derived"/>
+<polyline data-k="21" points="510,582 190,582" class="edge derived"/>
+<polyline data-k="10" points="190,28 289,153" class="edge known"/>
+<polyline data-k="15" points="190,28 30,305" class="edge known"/>
+<polyline data-k="11" points="289,153 317,230" class="edge known"/>
+<polyline data-k="15" points="289,153 30,305" class="edge known"/>
+<polyline data-k="13" points="317,230 313,275" class="edge known"/>
+<polyline data-k="16" points="317,230 218,300" class="edge known"/>
+<polyline data-k="14" points="313,275 298,316" class="edge known"/>
+<polyline data-k="16" points="313,275 218,300" class="edge known"/>
+<polyline data-k="21" points="298,316 212,388" class="edge derived"/>
+<polyline data-k="20" points="413,384 325,439" class="edge known"/>
+<polyline data-k="19" points="325,439 190,582" class="edge known"/>
+<polyline data-k="19" points="325,439 212,388" class="edge known"/>
+<polyline data-k="18" points="190,582 30,305" class="edge known"/>
+<polyline data-k="18" points="190,582 212,388" class="edge known"/>
+<polyline data-k="21" points="30,305 218,300" class="edge derived"/>
+<polyline data-k="17" points="30,305 212,388" class="edge known"/>
+<polyline data-k="17" points="218,300 212,388" class="edge known"/>
+<g id="v0" transform="translate(503 216)"><circle r="13"/><text y="4.3">0</text></g>
+<g id="v1" transform="translate(434 272)"><circle r="13"/><text y="4.3">1</text></g>
+<g id="v2" transform="translate(504 301)"><circle r="13"/><text y="4.3">2</text></g>
+<g id="v3" transform="translate(670 305)"><circle r="13"/><text y="4.3">3</text></g>
+<g id="v4" transform="translate(510 28)"><circle r="13"/><text y="4.3">4</text></g>
+<g id="v5" transform="translate(397 175)"><circle r="13"/><text y="4.3">5</text></g>
+<g id="v6" transform="translate(366 247)"><circle r="13"/><text y="4.3">6</text></g>
+<g id="v7" transform="translate(368 284)"><circle r="13"/><text y="4.3">7</text></g>
+<g id="v8" transform="translate(430 310)"><circle r="13"/><text y="4.3">8</text></g>
+<g id="v9" transform="translate(485 402)"><circle r="13"/><text y="4.3">9</text></g>
+<g id="v10" transform="translate(510 582)"><circle r="13"/><text y="4.3">10</text></g>
+<g id="v11" transform="translate(190 28)"><circle r="13"/><text y="4.3">11</text></g>
+<g id="v12" transform="translate(289 153)"><circle r="13"/><text y="4.3">12</text></g>
+<g id="v13" transform="translate(317 230)"><circle r="13"/><text y="4.3">13</text></g>
+<g id="v14" transform="translate(313 275)"><circle r="13"/><text y="4.3">14</text></g>
+<g id="v15" transform="translate(298 316)"><circle r="13"/><text y="4.3">15</text></g>
+<g id="v16" transform="translate(413 384)"><circle r="13"/><text y="4.3">16</text></g>
+<g id="v17" transform="translate(325 439)"><circle r="13"/><text y="4.3">17</text></g>
+<g id="v18" transform="translate(190 582)"><circle r="13"/><text y="4.3">18</text></g>
+<g id="v19" transform="translate(30 305)"><circle r="13"/><text y="4.3">19</text></g>
+<g id="v20" transform="translate(218 300)"><circle r="13"/><text y="4.3">20</text></g>
+<g id="v21" transform="translate(212 388)"><circle r="13"/><text y="4.3">21</text></g>
+</g></svg><figcaption><span>41 measured pairs</span><span>8 other shared edges</span></figcaption></figure>
+<article><label for="step" id="label">Reconstruction step</label><input id="step" type="range" min="0" max="20" value="20">
+<div class="bar"><button id="restart">Start</button><button id="prev">Back</button><button id="next">Next</button><button id="all">All</button></div>
+<div id="result" aria-live="polite"></div><p id="stats"></p><small>The drawing shows incidence. The lengths and angles here have no metric meaning. The outer boundary is a hexagonal face. The 11 varying diagonals are omitted.</small>
+<p>At every step, two projections onto known unit vectors and the positive signed volume fix the new point. All other products are then determined.</p></article></main>
+<script>
+const P=[[503, 216], [434, 272], [504, 301], [670, 305], [510, 28], [397, 175], [366, 247], [368, 284], [430, 310], [485, 402], [510, 582], [190, 28], [289, 153], [317, 230], [313, 275], [298, 316], [413, 384], [325, 439], [190, 582], [30, 305], [218, 300], [212, 388]], S=[[0, 4, 5], [12, 5, 4], [3, 4, 0], [2, 3, 0], [1, 2, 0], [8, 2, 1], [7, 8, 1], [9, 3, 2], [10, 3, 9], [11, 12, 4], [13, 5, 12], [6, 5, 13], [14, 6, 13], [15, 7, 14], [19, 12, 11], [20, 14, 13], [21, 20, 19], [18, 21, 19], [17, 21, 18], [16, 17, 9]], $=s=>document.getElementById(s);
+function draw(k){
+ $('step').value=k;$('label').textContent='Step '+k+' of 20';
+ $('prev').disabled=k===0;$('next').disabled=k===20;
+ document.querySelectorAll('[data-k]').forEach(x=>{let i=+x.dataset.k;x.classList.toggle('inactive',i>k&&i<=20);x.classList.toggle('current',i===k)});
+ P.forEach((v,i)=>$('v'+i).setAttribute('class',''));
+ let [v,a,b]=k?S[k-1]:[-1,4,5];
+ $('v'+a).setAttribute('class','base');$('v'+b).setAttribute('class','base');
+ if(k)$('v'+v).setAttribute('class','new');
+ $('focus').setAttribute('points',k?[v,a,b].map(i=>P[i].join(',')).join(' '):'');
+ $('result').innerHTML=k?'<h2>Add vertex '+v+'</h2>Use the products of '+v+' with '+a+' and '+b+'. The ordered triangle ('+v+', '+a+', '+b+') fixes the sign.':'<h2>Fix vertices 4 and 5</h2>Measure their inner product. Rotate vertex 4 onto the first coordinate axis and place 5 in the first two coordinates.';
+ $('stats').textContent=(k+2)+' of 22 vertices · '+(2*k+1)+' of 41 products';
+}
+$('step').oninput=e=>draw(+e.target.value);$('restart').onclick=()=>draw(0);$('prev').onclick=()=>draw(+$('step').value-1);$('next').onclick=()=>draw(+$('step').value+1);$('all').onclick=()=>draw(20);draw(20);
+</script></html>

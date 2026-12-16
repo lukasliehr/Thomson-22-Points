@@ -1,0 +1,14 @@
+row	directory	shared_columns	best_numerical_dual	elapsed_seconds	log
+262	sharpest	3226	185.26440591438507	83.255	attempts/sharpest/logs/262.log
+262	super6	4141	185.26126709574555	163.813	attempts/super6/logs/262.log
+264	sharpest	3487	185.25615466083693	102.759	attempts/sharpest/logs/264.log
+264	super6	4403	185.2538863897943	191.62	attempts/super6/logs/264.log
+454	sharpest	6223	185.28475021012693	252.19	attempts/sharpest/logs/454.log
+455	sharpest	3409	185.27150683654253	83.929	attempts/sharpest/logs/455.log
+5997	sharpest	3448	185.28174316731912	87.431	attempts/sharpest/logs/5997.log
+10154	enhanced	3388	185.2835269640825	232.125	attempts/enhanced/logs/10154.log
+12272	enhanced	6230	185.2845232378114	516.753	attempts/enhanced/logs/12272.log
+12279	sharpest	1679	185.25919788487008	27.0	attempts/sharpest/logs/12279.log
+12279	resolve/eight	12641	185.27128466731827	2609.643	attempts/resolve/eight/logs/12279.log
+12279	super6	2156	185.25718235785118	56.679	attempts/super6/logs/12279.log
+12280	enhanced	6340	185.2823689830228	704.964	attempts/enhanced/logs/12280.log

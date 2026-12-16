@@ -1,0 +1,113 @@
+Assuming coverage through the 36 weak and zero strong checkpoint.
+Inventory: 160 = 124 earlier + 27 supplemental + 9 open. Strong stream empty.
+Residual graph6 SHA256 6865a0facf032cad2bb8e142727e21b9bdb8f1d57560f36ded85b01cce35447d
+Rows 262 264 454 455 5997 10154 12272 12279 12280
+Group orders {1: 3, 2: 5, 4: 1}
+Diagonal pairs [((0, 2), (1, 3)), ((0, 6), (1, 5)), ((1, 8), (2, 7)), ((5, 13), (6, 12)), ((8, 9), (2, 16)), ((19, 21), (18, 20))]
+Changes per word {0: 1, 1: 5, 2: 4}
+Start with (0, 3). Oriented steps (new vertex, first parent, second parent)
+[(4, 0, 3), (5, 0, 4), (10, 4, 3), (9, 10, 3), (2, 9, 3), (12, 5, 4), (11, 4, 10), (17, 10, 9), (16, 17, 9), (18, 11, 10), (19, 12, 11), (13, 12, 19), (20, 13, 19), (14, 13, 20), (6, 13, 14), (7, 6, 14), (1, 6, 7), (15, 7, 14), (8, 7, 15), (21, 16, 15)]
+PASS 54 common edges, 28 common faces, 6 quadrilaterals, 41 reconstruction inputs.
+Inventory: 160 = 124 earlier + 27 supplemental + 9 open. Strong stream empty.
+Residual graph6 SHA256 6865a0facf032cad2bb8e142727e21b9bdb8f1d57560f36ded85b01cce35447d
+Rows 262 264 454 455 5997 10154 12272 12279 12280
+Group orders {1: 3, 2: 5, 4: 1}
+PASS lossless transport 27 from 34722096 to 128570589
+PASS  Delaunay face cuts and separable rim-price bound
+degree 4 blocks 9381 moments 28719 bound_floor_16 1852906800826661438 residual_loss_ceil_16 1492469637971
+also covers the empty weak set, floor_16 1852906799530574644
+PASS row 255 group 2
+degree 4 blocks 17637 moments 53807 bound_floor_16 1852897812263546083 residual_loss_ceil_16 2037650693409
+also covers the empty weak set, floor_16 1852897811251227179
+PASS row 257 group 1
+degree 4 blocks 17629 moments 53805 bound_floor_16 1852948971300900439 residual_loss_ceil_16 2044764581788
+also covers the empty weak set, floor_16 1852948970719891918
+PASS row 334 group 1
+degree 4 blocks 17811 moments 54156 bound_floor_16 1852990741761546941 residual_loss_ceil_16 2166894721149
+also covers the empty weak set, floor_16 1852990740990053850
+PASS row 338 group 1
+degree 4 blocks 9473 moments 28842 bound_floor_16 1852891626465318560 residual_loss_ceil_16 1488405647589
+also covers the empty weak set, floor_16 1852891626337065596
+PASS row 342 group 2
+degree 4 blocks 17629 moments 53805 bound_floor_16 1852877186745460152 residual_loss_ceil_16 8216389467
+also covers the empty weak set, floor_16 1852877186283240155
+PASS row 345 group 1
+degree 4 blocks 17634 moments 53806 bound_floor_16 1852908625828862565 residual_loss_ceil_16 2157219069391
+also covers the empty weak set, floor_16 1852908625377086846
+PASS row 347 group 1
+degree 4 blocks 9447 moments 28758 bound_floor_16 1852897380879230385 residual_loss_ceil_16 1459299366036
+also covers the empty weak set, floor_16 1852897380481003014
+PASS row 353 group 2
+degree 4 blocks 17642 moments 53808 bound_floor_16 1852896180916843785 residual_loss_ceil_16 1861008137917
+also covers the empty weak set, floor_16 1852896180029375766
+PASS row 374 group 1
+degree 4 blocks 17642 moments 53808 bound_floor_16 1852887247279031201 residual_loss_ceil_16 1955531561011
+also covers the empty weak set, floor_16 1852887246427416743
+PASS row 412 group 1
+degree 4 blocks 17640 moments 53803 bound_floor_16 1852894930690424442 residual_loss_ceil_16 1940680756737
+also covers the empty weak set, floor_16 1852894930387090764
+PASS row 452 group 1
+degree 4 blocks 17640 moments 53803 bound_floor_16 1852909628296252158 residual_loss_ceil_16 1889006094974
+also covers the empty weak set, floor_16 1852909627590827603
+PASS row 453 group 1
+degree 4 blocks 17635 moments 53802 bound_floor_16 1853035409295473480 residual_loss_ceil_16 2092084527765
+also covers the empty weak set, floor_16 1853035408494567330
+PASS row 456 group 1
+degree 4 blocks 17635 moments 53802 bound_floor_16 1852876556825720910 residual_loss_ceil_16 7618370324
+also covers the empty weak set, floor_16 1852876556808721685
+PASS row 457 group 1
+degree 4 blocks 17630 moments 53801 bound_floor_16 1852899072105424447 residual_loss_ceil_16 1988098560786
+also covers the empty weak set, floor_16 1852899071413235173
+PASS row 459 group 1
+degree 4 blocks 17630 moments 53801 bound_floor_16 1852876055216060741 residual_loss_ceil_16 2051494388843
+also covers the empty weak set, floor_16 1852876053702079481
+PASS row 460 group 1
+degree 4 blocks 17811 moments 54156 bound_floor_16 1852884043319628653 residual_loss_ceil_16 2025257693738
+also covers the empty weak set, floor_16 1852884043127086351
+PASS row 1964 group 1
+degree 4 blocks 9468 moments 28841 bound_floor_16 1852999966197278838 residual_loss_ceil_16 1751196229992
+also covers the empty weak set, floor_16 1852999965017755017
+PASS row 2014 group 2
+degree 4 blocks 17813 moments 54161 bound_floor_16 1852950274582482939 residual_loss_ceil_16 2081149264909
+also covers the empty weak set, floor_16 1852950273980601515
+PASS row 2018 group 1
+degree 4 blocks 9473 moments 28842 bound_floor_16 1852912637944207337 residual_loss_ceil_16 1693538035293
+also covers the empty weak set, floor_16 1852912636767138726
+PASS row 2729 group 2
+degree 4 blocks 17813 moments 54161 bound_floor_16 1852878496969640391 residual_loss_ceil_16 2137464503397
+also covers the empty weak set, floor_16 1852878496180163605
+PASS row 2735 group 1
+degree 4 blocks 17629 moments 53805 bound_floor_16 1852957571042147250 residual_loss_ceil_16 2010908788411
+also covers the empty weak set, floor_16 1852957570503994119
+PASS row 4010 group 1
+degree 4 blocks 17816 moments 54157 bound_floor_16 1853017564662552820 residual_loss_ceil_16 2161829944945
+also covers the empty weak set, floor_16 1853017564216334255
+PASS row 4012 group 1
+degree 4 blocks 17808 moments 54160 bound_floor_16 1852942063922455570 residual_loss_ceil_16 2062947893659
+also covers the empty weak set, floor_16 1852942062755182217
+PASS row 4998 group 1
+degree 4 blocks 17813 moments 54161 bound_floor_16 1853068547995458673 residual_loss_ceil_16 2185889762652
+also covers the empty weak set, floor_16 1853068547493190224
+PASS row 5002 group 1
+degree 4 blocks 17813 moments 54161 bound_floor_16 1853039115862975603 residual_loss_ceil_16 2108553177923
+also covers the empty weak set, floor_16 1853039115271576674
+PASS row 5163 group 1
+degree 4 blocks 17630 moments 53801 bound_floor_16 1852960148647790287 residual_loss_ceil_16 1948843387763
+also covers the empty weak set, floor_16 1852960148148189926
+PASS row 5185 group 1
+PASS 27 strict weak-family exclusions from the 36-row checkpoint.
+Row 262 lower bound rounded down at scale 10^12 185263800903042
+Row 264 lower bound rounded down at scale 10^12 185255572802318
+Row 454 lower bound rounded down at scale 10^12 185284022258426
+Row 455 lower bound rounded down at scale 10^12 185270938342107
+Row 5997 lower bound rounded down at scale 10^12 185281135989852
+Row 10154 lower bound rounded down at scale 10^12 185282912509676
+Row 12272 lower bound rounded down at scale 10^12 185277961683331
+Row 12279 lower bound rounded down at scale 10^12 185258724450142
+Row 12280 lower bound rounded down at scale 10^12 185270516148081
+Minimum supplemental bound at row 264
+PASS 9 weak, 0 all-contact, 9 distinct. Global optimality is open.
+
+real	1m43.128s
+user	8m6.557s
+sys	0m2.041s

@@ -1,0 +1,9 @@
+Second numerical trial energy (diagnostic only) 185.30795160078
+strong.g6 size 63 sha256 db6a2925454755656ec7ab666d8903e4e4088492788c4a413de9bc24858ba20b
+By (number of degree-four vertices, maximum completed degree) [((0, 6), 17), ((0, 7), 6), ((1, 6), 20), ((1, 7), 7), ((2, 6), 9), ((2, 7), 3), ((3, 6), 1)]
+Only degrees 5 and 6 17
+Target matches (zero-based) [('second trial', 47, [0, 10, 19, 11, 18, 12, 15, 14, 1, 20, 6, 17, 7, 5, 13, 4, 2, 16, 8, 3, 21, 9])]
+weak.g6 size 20539 sha256 b18249dfc1a2efc22103302ebb4ea0b17cc403bc8eebb126fa59c615c5067fb9
+By (number of degree-four vertices, maximum completed degree) [((0, 6), 38), ((0, 7), 207), ((0, 8), 3), ((1, 6), 129), ((1, 7), 2076), ((1, 8), 55), ((2, 6), 260), ((2, 7), 6649), ((2, 8), 198), ((3, 6), 123), ((3, 7), 7262), ((3, 8), 172), ((4, 6), 39), ((4, 7), 2923), ((4, 8), 46), ((5, 6), 1), ((5, 7), 351), ((5, 8), 7)]
+Only degrees 5 and 6 38
+Target matches (zero-based) [('reference', 12997, [0, 2, 12, 13, 19, 15, 5, 11, 10, 17, 21, 6, 9, 7, 18, 16, 20, 1, 14, 8, 4, 3]), ('second trial', 14487, [0, 10, 19, 11, 18, 12, 15, 14, 1, 20, 6, 17, 7, 5, 13, 4, 2, 16, 8, 3, 21, 9])]

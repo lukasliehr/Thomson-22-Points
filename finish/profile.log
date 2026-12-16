@@ -1,0 +1,10 @@
+SHA256 cf4de35d3e958cd845ab6fbae9851972d138c96758714031692da5bfe6a4199b
+n4 / max degree   6      7      8      9     10
+0                  38    291     24      0      0
+1                 155   4126    547      0      0
+2                 449  20016   2778      1      0
+3                 378  33420   4081      0      0
+4                 130  21267   2131      2      0
+5                  10   7001   1429      8      0
+Total 98282 degrees 5 and 6 only 38
+Zero-based record, isomorphism count and permutation to reference [(63626, 24, [0, 2, 12, 13, 19, 15, 5, 11, 10, 17, 21, 6, 9, 7, 18, 16, 20, 1, 14, 8, 4, 3])]

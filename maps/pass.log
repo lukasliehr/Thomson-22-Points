@@ -1,0 +1,29 @@
+../spectral/finalxp.txt: OK
+f7ddaea5a17fb7cb07de83180a447db2d3930352f6caf9e7f0b8a4554dd1212d  -
+114763 residual.g6
+96f42e0b328a24c89afce2cbd40417b38542291de21ae75e61fc9a03117e60bf  residual.g6
+round 1 excluded 59765870
+round 2 excluded 1864092
+round 3 excluded 178584
+round 4 excluded 73006
+round 5 excluded 24583
+round 6 excluded 15192
+round 7 excluded 8265
+round 8 excluded 6314
+round 9 excluded 4746
+round 10 excluded 3920
+round 11 excluded 3190
+round 12 excluded 2775
+round 13 excluded 2554
+round 14 excluded 2080
+round 15 excluded 1955
+round 16 excluded 1774
+round 17 excluded 1602
+round 18 excluded 1496
+round 19 excluded 1338
+round 20 excluded 1216
+round 21 excluded 1189
+round 22 excluded 1042
+round 23 excluded 887
+round 24 excluded 881
+total 62083314 excluded 61968551 unresolved 114763

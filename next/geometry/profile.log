@@ -1,0 +1,12 @@
+input 5726
+minimum degree 4 5560
+numbers of degree-four vertices [166, 1155, 2562, 1554, 278, 11]
+maximum degree 6/7/8 [378, 5300, 48]
+all degrees 5 and 6 35
+reference family True second trial family True
+remaining 903
+minimum degree 4 800
+numbers of degree-four vertices [103, 346, 341, 101, 12, 0]
+maximum degree 6/7/8 [175, 728, 0]
+all degrees 5 and 6 31
+reference family True second trial family True

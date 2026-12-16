@@ -1,0 +1,3 @@
+257 6 thin@16 group 1 roots 16 core 12653 slots 171843380 step 0 seconds 9.544 maxKiB 789220 timings {}
+257 6 thin@16 group 1 roots 16 core 12653 slots 171843380 step 1 seconds 21.212 maxKiB 2227448 timings {'scale': 0.1216285228729248, 'asm': 1.2707314491271973, 'factor': 9.301305532455444, 'step': 0.9694061279296875}
+257 6 thin@16 group 1 roots 16 core 12653 slots 171843380 step 2 seconds 33.045 maxKiB 2239736 timings {'scale': 0.4549555778503418, 'asm': 2.8329575061798096, 'factor': 18.373562574386597, 'step': 1.8310644626617432}

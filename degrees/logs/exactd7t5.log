@@ -1,0 +1,12 @@
+N 22 degree 7 exact 1 threshold 47/100 cap 159/200 raw 185.28836348476244
+0 scale 46 magnitude 1.6719825820474057
+0 scale 46 magnitude 0.08716641195627517
+boxes 2106 loss 0.0
+1 scale 46 magnitude 2.257778125461428
+boxes 6111 loss 5.019102820824628e-05
+2 scale 46 magnitude 13.771150437760014
+boxes 2803 loss 0.0
+3 scale 46 magnitude 21.632628282601942
+boxes 76253 loss 0.0002103811964104807
+verified lower bound 185.28810291253785 margin 0.0005667625378375966
+PASS degree 7 requires at least 6 incident triangles, margin >= 566762 x 10^-9

@@ -1,0 +1,36 @@
+PASS  Delaunay face cuts and separable rim-price bound
+degree 6 blocks 7488 moments 56368 bound_floor_16 1852883517337476825 residual_loss_ceil_16 433279978227
+also covers the empty weak set, floor_16 1852883517281520696
+PASS row 1556 group 2
+degree 6 blocks 2873 moments 20960 bound_floor_16 1852922421569312507 residual_loss_ceil_16 959232662076
+also covers the empty weak set, floor_16 1852922420206731384
+PASS row 6003 group 6
+degree 10 blocks 1229 moments 32713 bound_floor_16 1852884400567586338 residual_loss_ceil_16 8573506435057
+also covers the empty weak set, floor_16 1852884399715971879
+PASS row 6671 group 16
+degree 8 blocks 4050 moments 62575 bound_floor_16 1852901767402478210 residual_loss_ceil_16 396222841220
+also covers the empty weak set, floor_16 1852901767148164298
+PASS row 6676 group 4
+degree 10 blocks 946 moments 24664 bound_floor_16 1852881711136906692 residual_loss_ceil_16 7029516970679
+also covers the empty weak set, floor_16 1852881710552444933
+PASS row 11323 group 20
+degree 8 blocks 4059 moments 62342 bound_floor_16 1852885629545135445 residual_loss_ceil_16 1490515950913
+also covers the empty weak set, floor_16 1852885628899191844
+PASS row 15603 group 4
+checked 6 left 160 input 166
+IDs proved 1556 6003 6671 6676 11323 15603
+output SHA256 6c2816fe4d837143be0e47747f7d1d7cf3a295c6c5fad96a69cdcef3fe676c69
+Strong 4 [0, 2, 10, 11] in the 62-row stream. Mesh indices in the 16060-row stream {0: 262, 2: 264, 10: 454, 11: 455}
+Weak 160 overlap 4 distinct 160
+Group orders {1: 109, 2: 45, 3: 1, 4: 4, 24: 1}
+Degree-four count, maximum degree {(0, 6): 24, (0, 7): 17, (1, 6): 32, (1, 7): 44, (2, 6): 16, (2, 7): 20, (3, 6): 1, (3, 7): 6}
+Remaining reference mesh True second numerical trial False
+Additional exact moment exclusions [1556, 6003, 6671, 6676, 11323, 15603]
+6c2816fe4d837143be0e47747f7d1d7cf3a295c6c5fad96a69cdcef3fe676c69 weak.g6
+ab7c0a2edc7b022cfd45cfeb5a86de301237bf7ee39f3840f3b17cc26637bcc2 weak.txt
+4b1d3e81a338ffae31af7aa3072b50a35376a339a678ef0aadd6c71ffae9c00d strong.txt
+OPEN. No global exclusion from nonempty streams.
+
+real	0m23.069s
+user	1m34.488s
+sys	0m0.462s

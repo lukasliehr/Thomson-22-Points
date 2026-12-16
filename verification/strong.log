@@ -1,0 +1,89 @@
+radial checks 0 3
+radial checks 1 3
+0 scale 46 magnitude 297.8985113122478
+edges 0 subdivisions 32871 per-triple loss 2272114176733/2748779069440000000
+1 scale 46 magnitude 0.8053656814444707
+edges 1 subdivisions 20581 per-triple loss 7544520306591/5497558138880000000
+2 scale 46 magnitude 225.52655010805603
+edges 2 subdivisions 17009 per-triple loss 3359714957983/2748779069440000000
+3 scale 46 magnitude 0.010535689521645963
+edges 3 subdivisions 10347 per-triple loss 5245489369091/5497558138880000000
+verified base -708338401166737424736019161547601/12379400392853802748991242240000000 normalized -3932068011008
+PASS lower support vertices 81801
+work/supports.txt: OK
+tri22
+records 1735 removed 571 remain 1164
+45c04712b94bce8e666812b1ff18953904aa1cd1e20299172875aa8b63ba6095  ../maps/tri22.g6
+85136297a588d0bcf03fe3fb752e0edc2ba24e212ca1738a5382c2116e8fb49c  work/tri22.left
+Resuming from the archived first-pass list.
+maps/residual.g6: OK
+radial checks 0 3
+radial checks 1 3
+0 scale 46 magnitude 297.8985113122478
+edges 0 subdivisions 32871 per-triple loss 2272114176733/2748779069440000000
+1 scale 46 magnitude 0.8053656814444707
+edges 1 subdivisions 20581 per-triple loss 7544520306591/5497558138880000000
+2 scale 46 magnitude 225.52655010805603
+edges 2 subdivisions 17009 per-triple loss 3359714957983/2748779069440000000
+3 scale 46 magnitude 0.010535689521645963
+edges 3 subdivisions 10347 per-triple loss 5245489369091/5497558138880000000
+Verified joint 292
+Verified strong 292
+Verified weak 292
+Verified full 292
+ 114763 ../maps/residual.g6
+  98282 remaining.g6
+ 213045 total
+96f42e0b328a24c89afce2cbd40417b38542291de21ae75e61fc9a03117e60bf  ../maps/residual.g6
+cf4de35d3e958cd845ab6fbae9851972d138c96758714031692da5bfe6a4199b  remaining.g6
+code 6 excluded 1
+code 11 excluded 602
+code 17 excluded 3384
+code 25 excluded 7038
+code 34 excluded 3783
+code 50 excluded 1157
+code 65 excluded 516
+total 114763 excluded 16481 unresolved 98282
+SHA256 cf4de35d3e958cd845ab6fbae9851972d138c96758714031692da5bfe6a4199b
+n4 / max degree   6      7      8      9     10
+0                  38    291     24      0      0
+1                 155   4126    547      0      0
+2                 449  20016   2778      1      0
+3                 378  33420   4081      0      0
+4                 130  21267   2131      2      0
+5                  10   7001   1429      8      0
+Total 98282 degrees 5 and 6 only 38
+Zero-based record, isomorphism count and permutation to reference [(63626, 24, [0, 2, 12, 13, 19, 15, 5, 11, 10, 17, 21, 6, 9, 7, 18, 16, 20, 1, 14, 8, 4, 3])]
+possible complete, excluding reference 22473 histogram [((0, 0), 37), ((0, 1), 89), ((0, 2), 150), ((0, 3), 44), ((0, 4), 8), ((1, 0), 155), ((1, 1), 1038), ((1, 2), 1947), ((1, 3), 1000), ((2, 0), 449), ((2, 1), 3689), ((2, 2), 8858), ((3, 0), 378), ((3, 1), 4501), ((4, 0), 130)]
+complete contacts imply reference for [(63626, [0, 2, 12, 13, 19, 15, 5, 11, 10, 17, 21, 6, 9, 7, 18, 16, 20, 1, 14, 8, 4, 3])]
+  22473 full-other.g6
+  21575 full-left.g6
+  44048 total
+5a42ee8bfa301cc395fc2917d52fc4e8cedb70ef2cdad0c97d93d1f3edbd3389  full-other.g6
+f0b6465183f3eba77c8bef4530b0043473c0a33382effde1fc0211baf4c7e617  full-left.g6
+cf4de35d3e958cd845ab6fbae9851972d138c96758714031692da5bfe6a4199b  finish/remaining.g6
+f0b6465183f3eba77c8bef4530b0043473c0a33382effde1fc0211baf4c7e617  finish/full-left.g6
+ 21575 ../finish/full-left.g6
+   833 allstrong.g6
+ 22408 total
+f0b6465183f3eba77c8bef4530b0043473c0a33382effde1fc0211baf4c7e617  ../finish/full-left.g6
+d6ef26c513613b34f15004acd9caadac2711584237a3bbd09a567a9f9e138703  allstrong.g6
+  833 allstrong.g6
+   99 strong-open.g6
+  932 total
+d6ef26c513613b34f15004acd9caadac2711584237a3bbd09a567a9f9e138703  allstrong.g6
+e89f27134e9ae1824ed84519df491cec40395d61c54e7f49c31fc73cd475a0cb  strong-open.g6
+proved 734 remaining 99 verified leaves 789
+  99 strong-open.g6
+  63 strong.g6
+ 162 total
+e89f27134e9ae1824ed84519df491cec40395d61c54e7f49c31fc73cd475a0cb  strong-open.g6
+db6a2925454755656ec7ab666d8903e4e4088492788c4a413de9bc24858ba20b  strong.g6
+proved 36 remaining 63 verified leaves 1065
+d6ef26c513613b34f15004acd9caadac2711584237a3bbd09a567a9f9e138703  sieve/allstrong.g6
+e89f27134e9ae1824ed84519df491cec40395d61c54e7f49c31fc73cd475a0cb  sieve/strong-open.g6
+db6a2925454755656ec7ab666d8903e4e4088492788c4a413de9bc24858ba20b  sieve/strong.g6
+Bound 185.289941212446533579
+PASS all-contact exclusion, row U|eMID@WH_b@B@@?_wGA@?WC?wG?WG?MC?@p??Fw
+Unresolved complete meshes 62 c6611a956fd2317717178ae24e7ed34aa2973c47f150de17b3169300e07e18f1
+PASS selected replay through the archived residual lists. Global exclusions remain open.

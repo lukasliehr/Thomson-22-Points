@@ -1,0 +1,176 @@
+Assuming coverage up to the two earlier lists.
+endgame/strong.g6: OK
+families/weak-open.g6: OK
+Row 1 leaves 1
+Row 4 leaves 8
+Row 5 leaves 1
+Row 6 leaves 1
+Row 7 leaves 1
+Row 8 leaves 1
+Row 9 leaves 1
+Row 12 leaves 1
+Row 13 leaves 46
+Row 15 leaves 1
+Row 16 leaves 48
+Row 17 leaves 1
+Row 18 leaves 1
+Row 19 leaves 15
+Row 20 leaves 1
+Row 21 leaves 1
+Row 22 leaves 1
+Row 23 leaves 1
+Row 24 leaves 1
+Row 25 leaves 1
+Row 27 leaves 1
+Row 29 leaves 1
+Row 30 leaves 1
+Row 31 leaves 1
+Row 34 leaves 1
+Row 35 leaves 1
+Row 36 leaves 1
+Row 37 leaves 1
+Row 38 leaves 1
+Row 39 leaves 1
+Row 40 leaves 1
+Row 42 leaves 1
+Row 43 leaves 1
+Row 44 leaves 1
+Row 46 leaves 70
+Row 47 leaves 1
+Row 48 leaves 1
+Row 49 leaves 1
+Row 50 leaves 1
+Row 51 leaves 1
+Row 52 leaves 138
+Row 55 leaves 1
+Row 56 leaves 1
+Row 57 leaves 1
+Row 58 leaves 1
+Row 59 leaves 1
+Row 60 leaves 1
+Row 61 leaves 1
+PASS 48 graphs, 42 without cuts, 367 leaves; least bound 814903224365986 / 2^42
+Bound 185.289242697438734439
+PASS all-contact exclusion, row U|eMID`GHo`@B@@__WGB@?KC?[G?KG?FC??p??Fw
+Angle-SOS bound 185.289126461439299100 support-14.xz
+Angle-SOS bound 185.288585360382057445 support-26.xz
+Angle-SOS bound 185.288705275634115269 support-3.xz
+Angle-SOS bound 185.288477980625395655 support-32.xz
+Angle-SOS bound 185.288250257019525350 support-33.xz
+Angle-SOS bound 185.288284021986961488 support-41.xz
+Angle-SOS bound 185.289557714851705739 support-45.xz
+Angle-SOS bound 185.288108794994813748 support-53.xz
+Angle-SOS bound 185.289517022132684092 support-54.xz
+Remaining complete graphs 4 9d4fa7c7972436ef1c924a7f78a07ce8fb1e73c806bdf403994e4c2b8e441f68
+
+real	1m15.360s
+user	1m14.925s
+sys	0m0.343s
+PASS  Delaunay face cuts and separable rim-price bound
+degree 10 blocks 858 moments 22508 bound_floor_16 1852964017714770072 residual_loss_ceil_16 419136754520
+PASS strict energy exclusion for first weak orbit (1, 14)
+degree 8 blocks 819 moments 12493 bound_floor_16 1852878042158139328 residual_loss_ceil_16 7353813888
+PASS strict energy exclusion for first weak orbit (0, 2)
+degree 6 blocks 787 moments 5948 bound_floor_16 1852971940744537429 residual_loss_ceil_16 214639589074
+PASS strict energy exclusion for first weak orbit (1, 20)
+
+real	0m25.358s
+user	0m25.273s
+sys	0m0.084s
+radial checks 0 3
+radial checks 1 3
+0 scale 46 magnitude 297.8985113122478
+edges 0 subdivisions 32871 per-triple loss 2272114176733/2748779069440000000
+1 scale 46 magnitude 0.8053656814444707
+edges 1 subdivisions 20581 per-triple loss 7544520306591/5497558138880000000
+2 scale 46 magnitude 225.52655010805603
+edges 2 subdivisions 17009 per-triple loss 3359714957983/2748779069440000000
+3 scale 46 magnitude 0.010535689521645963
+edges 3 subdivisions 10347 per-triple loss 5245489369091/5497558138880000000
+num 110 B -708338401166737424736019161547601/12379400392853802748991242240000000 -0.057219120368352944
+PASS calibrated costs 640 421 313600
+PASS 16060 input, 10334 removed, 5726 open. Least lower bound 814903209830887/4398046511104
+df0f3bc744cbd475096f0d9415f1994f1cfc5b1979265ec48c4999939b53a463 indices.txt
+6e478daec183174f75cf25861f51acede5581c5f898a12e1b6f7b5239540ea8f rest.g6
+a3836d7b93c55691db7b4bff833b8e1dfe1f768f59ae75418bf0cecbaf169a96 witness.xz
+
+real	1m17.982s
+user	1m17.640s
+sys	0m0.322s
+enclosed face coordinates (1376, 216, 12)
+PASS 5726 input 5365 excluded 361 open minimum 814903716107925/4398046511104
+6917633e0379e6cc74145a900e445693d928ef31d408f7bbf6902799857cf81a witness.xz
+d7ddbc956838e247c290674f1e4e9154dcaa107bdde7095dd192b7babd615948 open.g6
+9c943bb9a2863d181476251b9cd934f2d09231351538474b8b9c7dac2487a3a2 left.txt
+
+real	0m41.352s
+user	3m2.925s
+sys	0m0.606s
+PASS input 361 excluded 156 unresolved 205
+energy leaves 1085 infeasible leaves 0 minimum energy 407451601717171/2199023255552
+edge-status splits 927 product splits 2
+a355b3203daaa0b148fdcc2c5ec7e36dc6e389b0c5d258968534344503b28d01 witness.xz
+165c012cfb71b147cca2480dd94cd91ac94e1381a24d2ebb66e399f0ced1467c open.g6
+6b4224c53f7993f91db53f905523e2cb35c0bfbcfe9d877bfbc2a66712ec9d78 left.txt
+PASS input 205 excluded 27 unresolved 178
+energy leaves 1535 infeasible leaves 0 minimum energy 407451601426289/2199023255552
+edge-status splits 1508 product splits 0
+f33b4de5eee693e60142b8eca32ed4bad08807e2802469f8d63822a3d4a6754c witness2.xz
+b2ca841699fa4008d5800656b38999e871b7481b07edc3d4b96a5e766f1f7759 weak.g6
+efc64259292f7b35d2462801e5a9bcf1ea8aa063cae980fd9628620b050539ee weak.txt
+PASS input 178 excluded 12 unresolved 166
+energy leaves 666 infeasible leaves 0 minimum energy 407451601120757/2199023255552
+edge-status splits 0 product splits 654
+a0a8cf1f9650d1ded89bc5bf905dc6e2107180caf94f783fb5619c5237bf5cd4 slices.xz
+f6f9f3972ae120a772eb0e6319b5102524751277fb27fe6ec827cc005b854495 after.g6
+7e06c32f6eab01bb2e161359407a496d2beed3e868e81f3ceb16ee1065a0f123 after.txt
+
+real	1m43.034s
+user	1m42.800s
+sys	0m0.222s
+Rows 178 weak or all strong. Least bound 827402614229712993509/4466765987840000000 row 10157 weight 12
+Floor at scale 10^10 1852352723384 SHA256 dcd350312f67c5fd86c368cf8a9219a91b2cf3f01b391d3fd197413bd08ab55a
+PASS common lower bound
+
+real	0m0.578s
+user	0m0.556s
+sys	0m0.022s
+PASS  Delaunay face cuts and separable rim-price bound
+degree 6 blocks 2873 moments 20960 bound_floor_16 1852922421569312507 residual_loss_ceil_16 959232662076
+also covers the empty weak set, floor_16 1852922420206731384
+PASS row 6003 group 6
+degree 10 blocks 1229 moments 32713 bound_floor_16 1852884400567586338 residual_loss_ceil_16 8573506435057
+also covers the empty weak set, floor_16 1852884399715971879
+PASS row 6671 group 16
+degree 10 blocks 946 moments 24664 bound_floor_16 1852881711136906692 residual_loss_ceil_16 7029516970679
+also covers the empty weak set, floor_16 1852881710552444933
+PASS row 11323 group 20
+degree 8 blocks 4059 moments 62342 bound_floor_16 1852885629545135445 residual_loss_ceil_16 1490515950913
+also covers the empty weak set, floor_16 1852885628899191844
+PASS row 15603 group 4
+checked 4 left 162 input 166
+IDs proved 6003 6671 11323 15603
+output SHA256 c5e4bd798bd60d88e4af037ec2a51cce46111c593ad9f9fb30c92b0f5e237157
+Strong 4 [0, 2, 10, 11] in the 62-row stream. Mesh indices in the 16060-row stream {0: 262, 2: 264, 10: 454, 11: 455}
+Weak 162 overlap 4 distinct 162
+Group orders {1: 109, 2: 46, 3: 1, 4: 5, 24: 1}
+Degree-four count, maximum degree {(0, 6): 24, (0, 7): 17, (1, 6): 32, (1, 7): 44, (2, 6): 17, (2, 7): 20, (3, 6): 1, (3, 7): 7}
+Remaining reference mesh True second numerical trial False
+Additional exact moment exclusions [6003, 6671, 11323, 15603]
+c5e4bd798bd60d88e4af037ec2a51cce46111c593ad9f9fb30c92b0f5e237157 weak.g6
+e2fb96ef85bb60d3962894508083dbfba98d4e4f71f3dc2d074fa40b38d156ec weak.txt
+4b1d3e81a338ffae31af7aa3072b50a35376a339a678ef0aadd6c71ffae9c00d strong.txt
+OPEN. No global exclusion from nonempty streams.
+
+real	1m6.898s
+user	1m6.718s
+sys	0m0.156s
+PASS post-census replay through the reported lists.
+
+real	6m30.579s
+user	8m50.840s
+sys	0m1.761s
+
+real	6m30.583s
+user	8m50.840s
+sys	0m1.765s

@@ -1,0 +1,5 @@
+PASS  Gram radius 133/200 implies rounded product halfwidth 7/20
+Reference energy < 185.2875361493075822
+Checked 231 intervals, penalty 1/12500
+Lower bound 185.287536071188567825
+PASS  Gram radius < 0.031387003 < 749/10000

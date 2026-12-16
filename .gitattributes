@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.g6 binary
+*.qx binary
+*.xz binary
+*.gz binary
+*.log -text
+*.txt -text
+*.json -text
+*.tsv -text
+*.sha256 -text

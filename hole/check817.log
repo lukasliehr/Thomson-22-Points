@@ -1,0 +1,7 @@
+N 23 degree 0 exact 0 threshold 817/1000 cap 159/200 raw 185.28872194753072
+2 scale 46 magnitude 16.785456969088898
+boxes 12329 loss 0.0
+3 scale 46 magnitude 63.95599934747567
+boxes 33137 loss 0.0
+verified lower bound 185.28872194753072 margin 0.001185797530717671
+PASS covering cosine strictly greater than 817/1000 margin >= 1185797 x 10^-9

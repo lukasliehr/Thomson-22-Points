@@ -1,0 +1,166 @@
+N=22: explicit normalized competitor E < 1852875361493075973/10000000000000000 < 3705750723/20000000.
+  With one pair >= 43/50, the energy exceeds U by at least 38713653529/10000000000000.
+Degree 9 minorant, 23 pieces.
+Degree 9 minorant, 24 pieces.
+  Excluded [83/100, 43/50] with third point limits 43/50, 43/50 using 222 rectangles.
+Degree 11 minorant, 25 pieces.
+Degree 11 minorant, 27 pieces.
+  Excluded [81/100, 83/100] with third point limits 83/100, 83/100 using 349 rectangles.
+Degree 11 minorant, 25 pieces.
+Degree 11 minorant, 25 pieces.
+  Excluded [4/5, 81/100] with third point limits 81/100, 81/100 using 333 rectangles.
+Degree 14 minorant, 22 pieces.
+Degree 14 minorant, 21 pieces.
+  Excluded [159/200, 4/5] with third point limits 4/5, 4/5 using 673 rectangles.
+PASS N=22: stationary E <= 3705750723/20000000 forces all pair products below 159/200. 1577 rectangles.
+Degree 14 minorant, 22 pieces.
+Degree 14 minorant, 21 pieces.
+  Excluded [23/200, 1661/10000] with third point limits 19/40, 159/200 using 565 rectangles.
+Degree 11 minorant, 27 pieces.
+Degree 11 minorant, 26 pieces.
+  Excluded [1661/10000, 543/2500] with third point limits 19/40, 159/200 using 341 rectangles.
+Degree 11 minorant, 26 pieces.
+Degree 11 minorant, 25 pieces.
+  Excluded [543/2500, 2683/10000] with third point limits 19/40, 159/200 using 254 rectangles.
+Degree 11 minorant, 25 pieces.
+Degree 11 minorant, 23 pieces.
+  Excluded [2683/10000, 1597/5000] with third point limits 19/40, 159/200 using 194 rectangles.
+Degree 11 minorant, 23 pieces.
+Degree 11 minorant, 24 pieces.
+  Excluded [1597/5000, 741/2000] with third point limits 19/40, 159/200 using 176 rectangles.
+Degree 11 minorant, 24 pieces.
+Degree 11 minorant, 25 pieces.
+  Excluded [741/2000, 527/1250] with third point limits 19/40, 159/200 using 184 rectangles.
+Degree 11 minorant, 25 pieces.
+Degree 11 minorant, 25 pieces.
+  Excluded [527/1250, 4727/10000] with third point limits 19/40, 159/200 using 191 rectangles.
+Degree 11 minorant, 25 pieces.
+Degree 11 minorant, 26 pieces.
+  Excluded [4727/10000, 2619/5000] with third point limits 19/40, 159/200 using 230 rectangles.
+Degree 11 minorant, 26 pieces.
+Degree 11 minorant, 23 pieces.
+  Excluded [2619/5000, 5749/10000] with third point limits 19/40, 159/200 using 385 rectangles.
+Degree 14 minorant, 23 pieces.
+Degree 14 minorant, 21 pieces.
+  Excluded [5749/10000, 313/500] with third point limits 19/40, 159/200 using 808 rectangles.
+PASS N=22: at threshold 19/40, pair products in [23/200, 313/500] require a common contact. 3328 rectangles.
+Checking N 22 target 3705750723/20000000 threshold 19/40 upper 159/200
+  radial checks S 3
+  radial checks D 3
+  radial checks X 21
+  radial checks Y 21
+Raw 185.29445776958386
+SSD scale 46 magnitude 0.09036243601599381
+SSD nodes 23 loss 0.0
+SXX scale 46 magnitude 3.1327486579351955
+SXX nodes 2195 loss 0.0
+DXX scale 46 magnitude 1.3655932873190721
+DXX nodes 1061 loss 0.0
+XXY scale 46 magnitude 23.29768092984989
+XXY nodes 40223 loss 0.000734929623718017
+YYY scale 46 magnitude 33.872561688191695
+YYY nodes 71769 loss 0.0007359364687999914
+Bound 185.29298690349134 margin 0.005450753491327296
+PASS crossing excluded, margin in units of 1e-9 >= 5450753
+Checking N 22 target 3705750723/20000000 threshold 47/100 upper 159/200
+  radial checks S 5
+  radial checks D 4
+  radial checks X 23
+  radial checks Y 23
+Raw 185.28822528689608
+SSD scale 46 magnitude 0.06760305077463613
+SSD nodes 37 loss 0.0
+SXX scale 46 magnitude 8.397269974940968
+SXX nodes 31911 loss 0.00012233878192091652
+DXX scale 46 magnitude 5.656075134563864
+DXX nodes 1149 loss 0.0
+XXY scale 46 magnitude 333.42562065408373
+XXY nodes 20815 loss 0.0
+YYY scale 46 magnitude 365.874620499436
+YYY nodes 19615 loss 1.3271084753796458e-05
+Bound 185.2880896770294 margin 0.0005535270294134982
+PASS crossing excluded, margin in units of 1e-9 >= 553527
+(63, 63, 63) 69 25896
+(63, 63, 63) 69 25896
+(63, 63, 63) 69 25896
+l1 1723247351949979740051398 max 2309633152943508400416 physical l1 382637777.4518396
+l1 2097164170550994892945046 max 3091139883888702987998 physical l1 465663989.7129266
+l1 1886250441389027974325827 max 2591837330748249094337 physical l1 418831734.04789263
+nodes 1000000 products 33897651 depth 44
+nodes 1000000 products 40609884 depth 43
+nodes 1000000 products 34786763 depth 46
+nodes 2000000 products 54469604 depth 44
+nodes 2000000 products 57023423 depth 46
+nodes 2000000 products 65768510 depth 43
+nodes 3000000 products 76607148 depth 44
+nodes 3000000 products 75952158 depth 46
+nodes 4000000 products 96085030 depth 44
+nodes 3000000 products 111601896 depth 43
+nodes 4000000 products 94072825 depth 46
+nodes 5000000 products 114391223 depth 46
+nodes 5000000 products 116296946 depth 46
+nodes 6000000 products 135521791 depth 46
+nodes 4000000 products 161542615 depth 43
+nodes 7000000 products 156857285 depth 46
+nodes 6000000 products 138195796 depth 46
+nodes 8000000 products 174989609 depth 46
+nodes 7000000 products 161888677 depth 46
+nodes 9000000 products 191124930 depth 47
+nodes 8000000 products 189925389 depth 46
+nodes 10000000 products 208390139 depth 47
+nodes 11000000 products 229660726 depth 47
+nodes 9000000 products 212658080 depth 46
+nodes 12000000 products 245628011 depth 47
+SUCCESS. Nodes 4783817 certified 1204941 outside 1186968 max_depth 43 products 295382296
+Ordinary inequalities passed one435.json
+nodes 13000000 products 260700691 depth 48
+nodes 10000000 products 248581846 depth 46
+nodes 14000000 products 276313030 depth 48
+nodes 11000000 products 283296425 depth 46
+nodes 15000000 products 291473446 depth 48
+nodes 16000000 products 306646150 depth 48
+nodes 12000000 products 317396028 depth 47
+nodes 17000000 products 322084526 depth 48
+nodes 18000000 products 338045201 depth 49
+nodes 13000000 products 336457296 depth 47
+nodes 19000000 products 356592631 depth 49
+nodes 14000000 products 355205899 depth 47
+nodes 20000000 products 372937860 depth 49
+nodes 21000000 products 388590056 depth 49
+nodes 15000000 products 375810860 depth 47
+nodes 22000000 products 405523342 depth 49
+nodes 16000000 products 397181741 depth 47
+nodes 23000000 products 423967609 depth 49
+nodes 24000000 products 439536049 depth 49
+nodes 25000000 products 455526621 depth 49
+nodes 17000000 products 457850481 depth 47
+nodes 26000000 products 472427006 depth 49
+nodes 27000000 products 489481025 depth 49
+nodes 28000000 products 506598869 depth 49
+nodes 29000000 products 528722954 depth 49
+SUCCESS. Nodes 17222493 certified 4321626 outside 4289621 max_depth 47 products 552538201
+Ordinary inequalities passed one475.json
+nodes 30000000 products 550123217 depth 49
+nodes 31000000 products 579029774 depth 49
+nodes 32000000 products 617402027 depth 49
+nodes 33000000 products 642049570 depth 49
+nodes 34000000 products 663373138 depth 49
+nodes 35000000 products 698441994 depth 49
+nodes 36000000 products 753467112 depth 49
+SUCCESS. Nodes 36440007 certified 9115557 outside 9104447 max_depth 49 products 863070543
+Ordinary inequalities passed one515.json
+degree 63 terms 28688 18520 polynomial seconds 21.937070184852928
+degree 63 terms 28688 18520 polynomial seconds 22.337399891112
+degree 63 terms 28688 18520 polynomial seconds 25.099332253914326
+scale 46 tensor seconds 29.512300961185247
+scale 46 tensor seconds 29.635681219864637
+one475.json,one515.json 19/40 103/200 1 1 0 PASS 13 29.70233918586746
+degree 63 terms 28688 18520 polynomial seconds 29.805784811731428
+scale 46 tensor seconds 32.81321135070175
+one475.json,one515.json 19/40 103/200 0 1 0 PASS 5501 32.84204783523455
+one435.json,one475.json 87/200 19/40 1 1 0 PASS 17 32.880369897931814
+one475.json,one515.json 19/40 103/200 0 -1 0 PASS 8145 36.97773567214608
+scale 46 tensor seconds 38.98034145263955
+one435.json,one475.json 87/200 19/40 0 1 0 PASS 11111 45.41283974889666
+one435.json,one475.json 87/200 19/40 0 -1 0 PASS 8927 51.51014313381165
+PASS one common neighbor excluded 435 515 over 1000

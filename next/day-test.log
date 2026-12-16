@@ -1,0 +1,19 @@
+Weak plans 3 by automorphism count {24: 1, 20: 1, 6: 1}
+Initial profiles {'orbit-1-D12': 1, 'full': 2}
+Model for first proposals only, assuming one full core per worker
+CPU seconds 4372 worker count 1 estimated wall hours 1
+Approximately 6.25 GiB total address cap for weak worker children.
+Reserve additional space for the OS, file cache and a separate strong worker.
+Starting independent acceptance tests
+PASS  Delaunay face cuts and separable rim-price bound
+degree 6 blocks 2873 moments 20960 bound_floor_16 1852922421569312507 residual_loss_ceil_16 959232662076
+also covers the empty weak set, floor_16 1852922420206731384
+PASS row 6003 group 6
+degree 10 blocks 946 moments 24664 bound_floor_16 1852888280801712995 residual_loss_ceil_16 458419306590
+also covers the empty weak set, floor_16 1852888280216746784
+PASS row 11323 group 20
+checked 2 left 1 input 3
+IDs proved 6003 11323
+output SHA256 1d1320e97981f9e98b5d024b388e15bd47c4241b695c65df767aa262553ea707
+Reference file unavailable. Keeping 10157.
+Snapshot scope 3 weak inputs. See remaining.g6 and, for a combined run, strong.g6.

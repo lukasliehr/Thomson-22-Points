@@ -1,0 +1,9 @@
+Inventory: 160 = 124 earlier + 27 supplemental + 9 open. Strong stream empty.
+Residual graph6 SHA256 6865a0facf032cad2bb8e142727e21b9bdb8f1d57560f36ded85b01cce35447d
+Rows 262 264 454 455 5997 10154 12272 12279 12280
+Group orders {1: 3, 2: 5, 4: 1}
+Diagonal pairs [((0, 2), (1, 3)), ((0, 6), (1, 5)), ((1, 8), (2, 7)), ((5, 13), (6, 12)), ((8, 9), (2, 16)), ((19, 21), (18, 20))]
+Changes per word {0: 1, 1: 5, 2: 4}
+Start with (0, 3). Oriented steps (new vertex, first parent, second parent)
+[(4, 0, 3), (5, 0, 4), (10, 4, 3), (9, 10, 3), (2, 9, 3), (12, 5, 4), (11, 4, 10), (17, 10, 9), (16, 17, 9), (18, 11, 10), (19, 12, 11), (13, 12, 19), (20, 13, 19), (14, 13, 20), (6, 13, 14), (7, 6, 14), (1, 6, 7), (15, 7, 14), (8, 7, 15), (21, 16, 15)]
+PASS 54 common edges, 28 common faces, 6 quadrilaterals, 41 reconstruction inputs.

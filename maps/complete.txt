@@ -1,0 +1,11 @@
+plantri58.tar.gz: OK
+   7812240 pool0.g6
+   7695548 pool1.g6
+   7719831 pool2.g6
+   7818317 pool3.g6
+   7749225 pool4.g6
+   7637868 pool5.g6
+   7823443 pool6.g6
+   7826842 pool7.g6
+  62083314 total
+f7ddaea5a17fb7cb07de83180a447db2d3930352f6caf9e7f0b8a4554dd1212d  -

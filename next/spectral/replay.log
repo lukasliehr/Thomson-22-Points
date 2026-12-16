@@ -1,0 +1,13 @@
+Delaunay slack below 1/256.
+Degree 5, four quadrilaterals, corners 103/200 103/200 angular excess [0.0306440399215552791563012038723994421553871587 +/- 6.52e-47]
+Degree 5, four quadrilaterals, corners 103/200 159/200 angular excess [0.0005606205714295786233804992927126188485089730 +/- 5.93e-47]
+Degree 5, four quadrilaterals, corners 159/200 103/200 angular excess [0.0005606205714295786233804992927126188485089730 +/- 5.93e-47]
+Degree 5, four quadrilaterals, corners 159/200 159/200 angular excess [0.3770655569525325409220048128968062732733466730 +/- 5.21e-47]
+Degree 5, five quadrilaterals, angular excess [0.8852038471309575971338862244603158455870655485 +/- 5.86e-47]
+Opposite diagonal and both incident-face estimates verified.
+verified 3013 of 5726 open 2713 least bound numerator 814903248985897 denominator 4398046511104
+residual SHA256 6e773fc0e6ecce32a3ee5d7c2147f12ca9d9768fe4f1e54a8ef86641831e4f43
+
+real	0m9.926s
+user	0m9.780s
+sys	0m0.109s

@@ -1,0 +1,6 @@
+PASS  Delaunay face cuts and separable rim-price bound
+angle bound (0, 2, 5) nodes 1189 depth 18
+angle bound (0, 2, 12) nodes 2371 depth 15
+angle bound (1, 14, 21) nodes 827 depth 12
+degree 8 blocks 855 moments 12618 bound_floor_16 1852881143625773329 residual_loss_ceil_16 6665070203
+PASS strict energy exclusion for first weak orbit (1, 14)
