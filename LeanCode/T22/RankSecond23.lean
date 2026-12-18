@@ -1,0 +1,336 @@
+import T22.RankSecondBank
+
+namespace T22.Rank.Direct.Second
+open CAP Curve
+set_option maxRecDepth 25000
+set_option maxHeartbeats 18000000
+set_option Elab.async false
+
+private def p872 : Curve.Power := ⟨1844917510681152594485141136350983846256550346752000000,0x800000000000000000000000000000000000000000000030e2cf3e659754bde3bda10edfb96723007ffffffffffffffffffffffffffffffffffffffffffb4ac0ab39a5c601efe3c740ed3dd0d3bf000080000000000000000000000000000000000000002503acf4e7a2f6607d0143f40a2dfc838b960000800000000000000000000000000000000000000820d88bd7f00576b17efc051bbe15bc6ac44000007ffffffffffffffffffffffffffffffffff8887c1a34505aa7dd254d2f2c850e0c9dc4b0181c9585800000000000000000000000000000003374013575257d1be3990843cc25ee50fd84d45177e3b4007fffffffffffffffffffffffffffff587468c03925163fa83d15105cf5e3d64e1411fb6bd840000080000000000000000000000000012258475df120ab58b1ffad1734eca8a170dde8dd0b65800000007fffffffffffffffffffffffff00e665b33508648a999c7a88c34aeea0e4a48f1d447400000000008000000000000000000000005562364a14d52babbba3490e48c93b75c3ff71874010000000000000⟩
+private theorem poly872 : (p872).test ⟨0,6,6,8⟩ 292 = true := by decide +kernel
+private def c872 : Splits := [(32,[493, 583, 628, 651, 662, 668, 671]),(422,[1064, 1066, 1070, 1077, 1091, 1119, 1175, 1287])]
+private theorem oj872 : Curve.complete j872 423 p872 :=
+  standalone (s := c872) (by decide +kernel)
+private theorem gj872 : test .joint ⟨0,6,6,8⟩ j872 :=
+  from_curve oj872 poly872 (by decide +kernel)
+private def cf872 : Patch := ⟨98,387,34,[(493,[1076, 1083, 1097, 1124, 1179, 1288])]⟩
+private theorem of872 : Curve.complete f872 494 p872 :=
+  transfer_sound (w := cf872) oj872 (by decide +kernel)
+private theorem gf872 : test .full ⟨0,6,6,8⟩ f872 :=
+  from_curve of872 poly872 (by decide +kernel)
+
+theorem g872 : ∀ m, allowed m ⟨0,6,6,8⟩ → test m ⟨0,6,6,8⟩ (select m (Scalar.Kind.key ⟨0,6,6,8⟩))
+  | .joint, _ => gj872
+  | .full, _ => gf872
+  | .strong, h => by cases h
+  | .weak, h => by cases h.1
+
+private def p873 : Curve.Power := ⟨1844917510681152594485141136350983846256550346752000000,0x800000000000000000000000000000000000000000000030e2cf3e659754bde3bda10edfb96723007ffffffffffffffffffffffffffffffffffffffffffb4ac0ab39a5c601efe3c740ed3dd0d3bf0000800000000000000000000000000000000000000023e3f4801be1b6eabcdcd74e0a2dfc838b96000080000000000000000000000000000000000000249be64560bb5d1bd223fdb93bbe15bc6ac44000007ffffffffffffffffffffffffffffffffff75c2d2bd714ef62db5ee57209490e0c9dc4b0181c9585800000000000000000000000000000003a0a38eebb696b319a6a504520736e50fd84d45177e3b4007fffffffffffffffffffffffffffff43afe68128470b769d1302c7fe26b3d64e1411fb6bd8400000800000000000000000000000000145e406524c302c7f7bf6cfed94250ea170dde8dd0b65800000007ffffffffffffffffffffffffee13252484a79472ce32e6de222a6a160e4a48f1d44740000000000800000000000000000000000682c336abec5a047057df40a5a775625c3ff71874010000000000000⟩
+private theorem poly873 : (p873).test ⟨0,6,6,9⟩ 292 = true := by decide +kernel
+private def c873 : Splits := [(18,[300, 302, 305, 311, 324, 350, 401, 503, 605, 656, 682, 695, 701]),(420,[1112, 1115, 1121, 1134, 1159, 1209, 1310])]
+private theorem oj873 : Curve.complete j873 421 p873 :=
+  standalone (s := c873) (by decide +kernel)
+private theorem gj873 : test .joint ⟨0,6,6,9⟩ j873 :=
+  from_curve oj873 poly873 (by decide +kernel)
+private def cf873 : Patch := ⟨107,399,20,[]⟩
+private theorem of873 : Curve.complete f873 515 p873 :=
+  transfer_sound (w := cf873) oj873 (by decide +kernel)
+private theorem gf873 : test .full ⟨0,6,6,9⟩ f873 :=
+  from_curve of873 poly873 (by decide +kernel)
+
+theorem g873 : ∀ m, allowed m ⟨0,6,6,9⟩ → test m ⟨0,6,6,9⟩ (select m (Scalar.Kind.key ⟨0,6,6,9⟩))
+  | .joint, _ => gj873
+  | .full, _ => gf873
+  | .strong, h => by cases h
+  | .weak, h => by cases h.1
+
+private def p874 : Curve.Power := ⟨614972503560384198161713712116994615418850115584000000,0x8000000000000000000000000000000000000000000000104b9a6a21dd1c3f4be9e05a4a932261007ffffffffffffffffffffffffffffffffffffffffffe6e403913374200a54bed15a469f04695000080000000000000000000000000000000000000000b96beae700ad27c543d78e2ae0f542bd93200008000000000000000000000000000000000000015b25154f8823c4050edaa79c93f5c942396c000007ffffffffffffffffffffffffffffffffffcba9f69d348815f488829e6f759af5989ec3ab2b431d780000000000000000000000000000000158ad038008f1dc2706932c226eafa1aff2c46c5d2a13c007fffffffffffffffffffffffffffffba4e76c0b278558f30a2fad5351d2bf21a06b0a923f2c000008000000000000000000000000000787a97178d1539e2174f50ebfbc9d18b259f4d9f03cc800000007fffffffffffffffffffffffff95d4bf9f1ff8b89a644020692b561c0af6e18509c17c000000000080000000000000000000000028fcbad922e75c4b6fc83502240c7af1ebffd0826ab0000000000000⟩
+private theorem poly874 : (p874).test ⟨0,6,6,10⟩ 292 = true := by decide +kernel
+private def c874 : Splits := [(418,[1146, 1152, 1164, 1187, 1233, 1326])]
+private theorem oj874 : Curve.complete j874 419 p874 :=
+  standalone (s := c874) (by decide +kernel)
+private theorem gj874 : test .joint ⟨0,6,6,10⟩ j874 :=
+  from_curve oj874 poly874 (by decide +kernel)
+private def cf874 : Patch := ⟨114,405,12,[(526,[1148, 1149, 1152, 1158, 1169, 1191, 1236, 1326])]⟩
+private theorem of874 : Curve.complete f874 527 p874 :=
+  transfer_sound (w := cf874) oj874 (by decide +kernel)
+private theorem gf874 : test .full ⟨0,6,6,10⟩ f874 :=
+  from_curve of874 poly874 (by decide +kernel)
+
+theorem g874 : ∀ m, allowed m ⟨0,6,6,10⟩ → test m ⟨0,6,6,10⟩ (select m (Scalar.Kind.key ⟨0,6,6,10⟩))
+  | .joint, _ => gj874
+  | .full, _ => gf874
+  | .strong, h => by cases h
+  | .weak, h => by cases h.1
+
+private def p1026 : Curve.Power := ⟨302230193568295090657729860646361302931491662949944840610116190339072000000,0x80000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000145a06f42fd6a1a58e374181edf224fd8be011900000000000000000007ffffffffffffffffffcaac0cb1f4aa2dd99f8fa1538a644ce4c03dfb02a8000000000000000000080000000000000003ba7696cf44850f09ac9b6b4f139f8b7ec1c97e512f5b735922531ccca1f3d3d7ffffffffffffdb111e0c151c6e3cd8dd1b566a589cca0458a45128ee8764f6c48e2898bf25ecc0080000000000dabdf30c29b8262d3cf71f11b937fc5210984fc4f7ae5d9ed16365d9a2160600000007fffffffcf9252d3041eb6e53ec7f94b45df17d94017f08de40a98273a64cd72c3a7be67400000008000005f0c19caf941aa94357a1f89de6a91ff1e2e06aef8eb5141a088de03b4417c4b80000000007fffb0397526f9af53c7e0132b6fa92c094992e75394de87fe351bc3daa001bdd228000000000000⟩
+private theorem poly1026 : (p1026).test ⟨1,0,0,2⟩ 292 = true := by decide +kernel
+private def c1026 : Splits := []
+private theorem oj1026 : Curve.complete j1026 297 p1026 :=
+  standalone (s := c1026) (by decide +kernel)
+private theorem gj1026 : test .joint ⟨1,0,0,2⟩ j1026 :=
+  from_curve oj1026 poly1026 (by decide +kernel)
+private theorem of1026 : Curve.complete f1026 297 p1026 :=
+  oj1026
+private theorem gf1026 : test .full ⟨1,0,0,2⟩ f1026 :=
+  from_curve of1026 poly1026 (by decide +kernel)
+
+theorem g1026 : ∀ m, allowed m ⟨1,0,0,2⟩ → test m ⟨1,0,0,2⟩ (select m (Scalar.Kind.key ⟨1,0,0,2⟩))
+  | .joint, _ => gj1026
+  | .full, _ => gf1026
+  | .strong, _ => gf1026
+  | .weak, h => by exact False.elim ((Nat.lt_irrefl _) h.2)
+
+private def p1042 : Curve.Power := ⟨906690580704885271973189581939083908794474988849834521830348571017216000000,0x800000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000003885e611cd8b510da2bf98a423cf0449c72260e00000000000000000007ffffffffffffffffff6b705f3036f0610bf8607b3f7e78d0f96577a6fd1400000000000000000008000000000000000a6d4f6da9f75c8c5871756b383d0d79072bf57a3347dea21c3d9326d82a700757ffffffffffff9836dd0db319694198b4b937bb6360520df22c4de2d3415f09b165f70418b1e0a00800000000026a3a05ed7d4bf8b902baac4ba7c7ff09979a9f46682ad758f7988e234f65f4ba000007fffffff76345e95660e15b8dcb7886b95be485d9a0e8edb99396c1425089d46408f1e93e000000080000110882eacc5085f58a85b37a2b754344524df9df6caebf6e42b089e902e88d32880000000007fff1945952bfdc4c8ba2c3818b1ec94c3b3809d1415e8f7c067195abf41d763cd0c000000000000⟩
+private theorem poly1042 : (p1042).test ⟨1,0,1,2⟩ 292 = true := by decide +kernel
+private def c1042 : Splits := [(0,[1521, 1526])]
+private theorem oj1042 : Curve.complete j1042 308 p1042 :=
+  standalone (s := c1042) (by decide +kernel)
+private theorem gj1042 : test .joint ⟨1,0,1,2⟩ j1042 :=
+  from_curve oj1042 poly1042 (by decide +kernel)
+private theorem of1042 : Curve.complete f1042 308 p1042 :=
+  oj1042
+private theorem gf1042 : test .full ⟨1,0,1,2⟩ f1042 :=
+  from_curve of1042 poly1042 (by decide +kernel)
+
+theorem g1042 : ∀ m, allowed m ⟨1,0,1,2⟩ → test m ⟨1,0,1,2⟩ (select m (Scalar.Kind.key ⟨1,0,1,2⟩))
+  | .joint, _ => gj1042
+  | .full, _ => gf1042
+  | .strong, _ => gf1042
+  | .weak, h => by exact False.elim ((Nat.lt_irrefl _) h.2)
+
+private def p1058 : Curve.Power := ⟨906690580704885271973189581939083908794474988849834521830348571017216000000,0x8000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000033fdb7470b92bd2a9ad96cc27dc7999aeaa48d100000000000000000007ffffffffffffffffff76dc984a8fe2388b121212845dc4bb448a355cf230000000000000000000080000000000000009a9a55ab7d34fcf2c4687d18eb84fff3e94fe62f3a3d665dad2f02837b44f3337ffffffffffff9f6bfd09f509b4d2630e2ea8c087f58d62be8f4513157c4196fff832f54ece4cc008000000000241cfbe55d3ba416862c7f7f49486b41f3ac38549ae90e3519531873e181062d8000007fffffff7ea192036e4cb6c40dd629f41cd64700328f0192a2e31a72341e5763cbdb7852000000008000010107aa7e8e12cd986c1fe4fc8e35d0d343eb079e0277eaa5584bd6d6834dca9d00000000007fff256d1240d0363ef0685b3af0c85a23e954b2f799d5dd5c4521a5aaf8ebb2a049000000000000⟩
+private theorem poly1058 : (p1058).test ⟨1,0,2,2⟩ 292 = true := by decide +kernel
+private def c1058 : Splits := []
+private theorem oj1058 : Curve.complete j1058 306 p1058 :=
+  standalone (s := c1058) (by decide +kernel)
+private theorem gj1058 : test .joint ⟨1,0,2,2⟩ j1058 :=
+  from_curve oj1058 poly1058 (by decide +kernel)
+private theorem of1058 : Curve.complete f1058 306 p1058 :=
+  oj1058
+private theorem gf1058 : test .full ⟨1,0,2,2⟩ f1058 :=
+  from_curve of1058 poly1058 (by decide +kernel)
+
+theorem g1058 : ∀ m, allowed m ⟨1,0,2,2⟩ → test m ⟨1,0,2,2⟩ (select m (Scalar.Kind.key ⟨1,0,2,2⟩))
+  | .joint, _ => gj1058
+  | .full, _ => gf1058
+  | .strong, _ => gf1058
+  | .weak, h => by exact False.elim ((Nat.lt_irrefl _) h.2)
+
+private def p1074 : Curve.Power := ⟨1813381161409770543946379163878167817588949977699669043660697142034432000000,0x800000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000005eeb10f89334528f25e681c1af805dd81c4d72800000000000000000007ffffffffffffffffff0491a2c9d1a82014578753927a214b1f5de625ce98000000000000000000080000000000000011c8dc166586daca309d9e09b562c18ed36bbdb9f1554e112224ca6c2e9fa8ba37ffffffffffff4da0f0d97bc86f19c7add8031a293a22fbef65547d2309a8d1b3d007e18a940e800800000000042e4b9bff0fb0d676fcb508bfd9c63bdb52237fcd4b4fd6137cc06a550deeeb6c000007fffffff0fd0f89fcca3a6acf39e8a0792a71b62ef73d2e19fee4c45b6de849fc8559294c0000000800001ddeeb1a177da2c1f8be8d15dbdf3e6a60a9e464ba9f3897b656efcc1234fc34000000000007ffe694e8bbd2b3a80c41f549cd078798f60602e2ed17f7c550440479c0f8576d5de000000000000⟩
+private theorem poly1074 : (p1074).test ⟨1,0,3,2⟩ 292 = true := by decide +kernel
+private def c1074 : Splits := [(0,[1531, 1542, 1547, 1550])]
+private theorem oj1074 : Curve.complete j1074 287 p1074 :=
+  standalone (s := c1074) (by decide +kernel)
+private theorem gj1074 : test .joint ⟨1,0,3,2⟩ j1074 :=
+  from_curve oj1074 poly1074 (by decide +kernel)
+private theorem of1074 : Curve.complete f1074 287 p1074 :=
+  oj1074
+private theorem gf1074 : test .full ⟨1,0,3,2⟩ f1074 :=
+  from_curve of1074 poly1074 (by decide +kernel)
+
+theorem g1074 : ∀ m, allowed m ⟨1,0,3,2⟩ → test m ⟨1,0,3,2⟩ (select m (Scalar.Kind.key ⟨1,0,3,2⟩))
+  | .joint, _ => gj1074
+  | .full, _ => gf1074
+  | .strong, _ => gf1074
+  | .weak, h => by exact False.elim ((Nat.lt_irrefl _) h.2)
+
+private def p1090 : Curve.Power := ⟨1813381161409770543946379163878167817588949977699669043660697142034432000000,0x8000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000055dab3630f432ac9161a29fe6371887a6351cae00000000000000000007ffffffffffffffffff1b6a14fe838bcf128aea821c38b91fb5a76191b8d00000000000000000000800000000000000104084a556346ad4cdf569dba6aa7dd65cab5f1f09700e112224ca6c2e9fa8ba37ffffffffffff5c29c26bfc44db8d6e2517d5fef3175be0031d6d673aada8d1b3d007e18a940e80080000000003dc068363beede804a632228198cf5655e1a3f1fffbbe5aa37cc06a550deeeb6c000007fffffff2135d1dedd1f57c410391d9c6e37ea53cd3d666a42d6fc3deede849fc8559294c0000000800001bd4f7b57f674e25ca055a95b514ac43842b3cce90176fcedf16efcc1234fc34000000000007ffe838ac584b34a09baf15aa4416af2318a92f303b751dfe971dc5b9c0f8576d5de000000000000⟩
+private theorem poly1090 : (p1090).test ⟨1,0,4,2⟩ 292 = true := by decide +kernel
+private def c1090 : Splits := [(81,[1683, 1685, 1689, 1697, 1713, 1745])]
+private theorem oj1090 : Curve.complete j1090 112 p1090 :=
+  standalone (s := c1090) (by decide +kernel)
+private theorem gj1090 : test .joint ⟨1,0,4,2⟩ j1090 :=
+  from_curve oj1090 poly1090 (by decide +kernel)
+private theorem of1090 : Curve.complete f1090 112 p1090 :=
+  oj1090
+private theorem gf1090 : test .full ⟨1,0,4,2⟩ f1090 :=
+  from_curve of1090 poly1090 (by decide +kernel)
+
+theorem g1090 : ∀ m, allowed m ⟨1,0,4,2⟩ → test m ⟨1,0,4,2⟩ (select m (Scalar.Kind.key ⟨1,0,4,2⟩))
+  | .joint, _ => gj1090
+  | .full, _ => gf1090
+  | .strong, _ => gf1090
+  | .weak, h => by exact False.elim ((Nat.lt_irrefl _) h.2)
+
+private def p1106 : Curve.Power := ⟨604460387136590181315459721292722605862983325899889681220232380678144000000,0x800000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000001998c74483c601010219f0be5d20e65ee3720bc00000000000000000007ffffffffffffffffffbb6b826667252a0594c490375270516ea59eff3658000000000000000000080000000000000004e80f116cf5fe4a7919bc8f32a6135f4ca3aad6b5d8ef5b0b6198ceba35383e17ffffffffffffce3b86aa2995c2ab06dec7e2f6945186ec079c821b1b708d9b3bf002a08386af800800000000012deb239824b8fddb6fe51416729d7af025b6cc10e40ef511299578c704a4f924000007fffffffbb88e3b4a48902f3b99be5bb18983dc18e57a8a64c953967624a2c3542c730dc4000000080000089901704d1afdd8891962b1da18b35ee28edc6821da8d02029cfa995b66febc000000000007fff89ecffc413c8863b4120393b7478f13c41e7f2df0c167f4a7d7a895a81d2474a000000000000⟩
+private theorem poly1106 : (p1106).test ⟨1,0,5,2⟩ 292 = true := by decide +kernel
+private def c1106 : Splits := []
+private theorem oj1106 : Curve.complete j1106 1 p1106 :=
+  standalone (s := c1106) (by decide +kernel)
+private theorem gj1106 : test .joint ⟨1,0,5,2⟩ j1106 :=
+  from_curve oj1106 poly1106 (by decide +kernel)
+private theorem of1106 : Curve.complete f1106 1 p1106 :=
+  oj1106
+private theorem gf1106 : test .full ⟨1,0,5,2⟩ f1106 :=
+  from_curve of1106 poly1106 (by decide +kernel)
+
+theorem g1106 : ∀ m, allowed m ⟨1,0,5,2⟩ → test m ⟨1,0,5,2⟩ (select m (Scalar.Kind.key ⟨1,0,5,2⟩))
+  | .joint, _ => gj1106
+  | .full, _ => gf1106
+  | .strong, _ => gf1106
+  | .weak, h => by exact False.elim ((Nat.lt_irrefl _) h.2)
+
+private def p1122 : Curve.Power := ⟨1813381161409770543946379163878167817588949977699669043660697142034432000000,0x8000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000043b9f8380760db3cf6817a77cb53ddbef15a7ba00000000000000000007ffffffffffffffffff491af967e7532d0ef1b0df2fb5e8c8e23a58698d4000000000000000000008000000000000000d2fd5c3378f8aea08a5017f8939f6656f2aa1e939a58e112224ca6c2e9fa8ba37ffffffffffff793b6590fd3db474bb13977bc886d1cda82a8d9f3b69f5a8d1b3d007e18a940e80080000000003377c522d1d680b1ff92c560516e18b4b00a4d6655c9b63c37cc06a550deeeb6c000007fffffff43ff845cfe16b9f2496e44c62559883588d08d7b88a85c2e5ede849fc8559294c00000008000017c110ec4f3aa4ed6c92f595677f87f5cb2deda23b07de3d3096efcc1234fc34000000000007ffeb8033913c3691ba89566b3234fe375def87cad82f6a7124d14839c0f8576d5de000000000000⟩
+private theorem poly1122 : (p1122).test ⟨1,0,6,2⟩ 292 = true := by decide +kernel
+private def c1122 : Splits := []
+private theorem oj1122 : Curve.complete j1122 1 p1122 :=
+  standalone (s := c1122) (by decide +kernel)
+private theorem gj1122 : test .joint ⟨1,0,6,2⟩ j1122 :=
+  from_curve oj1122 poly1122 (by decide +kernel)
+private theorem of1122 : Curve.complete f1122 1 p1122 :=
+  oj1122
+private theorem gf1122 : test .full ⟨1,0,6,2⟩ f1122 :=
+  from_curve of1122 poly1122 (by decide +kernel)
+
+theorem g1122 : ∀ m, allowed m ⟨1,0,6,2⟩ → test m ⟨1,0,6,2⟩ (select m (Scalar.Kind.key ⟨1,0,6,2⟩))
+  | .joint, _ => gj1122
+  | .full, _ => gf1122
+  | .strong, _ => gf1122
+  | .weak, h => by exact False.elim ((Nat.lt_irrefl _) h.2)
+
+private def p1170 : Curve.Power := ⟨14507049291278164351571033311025342540711599821597352349285577136275456000000,0x800000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000033fdb7470b92bd2a9ad96cc27dc7999aeaa48d1000000000000000000007fffffffffffffffff76dc984a8fe2388b121212845dc4bb448a355cf230000000000000000000008000000000000009ab3b16d96bc893dd44b4fee5969fc6e9470d1ebb1582f22c1d355e7302ff91af7fffffffffff9f3a5fe52c66f829ae131857e82bf83886b23e6b1b0e17e29b5c482853b6434150008000000002443a316f0119db4d27d754e9706ce65436e7a7ec01a327e682d28e28db6beb3bc000007ffffff7db1c590078b9d225522c1445507449373e0f95be963f06109282ffa034beef59000000008000103ec0f4b72ad03557b399e04b4c1f35bca626cf0aa4f77158be31e0d590fa7ea000000000007ff21dec8f713f59df5f6e6836fe1c5aae6aee3f0441093b55a4df79c71d58989c40000000000000⟩
+private theorem poly1170 : (p1170).test ⟨1,1,1,2⟩ 292 = true := by decide +kernel
+private def c1170 : Splits := [(0,[1480, 1536, 1564, 1578, 1585, 1589, 1591])]
+private theorem oj1170 : Curve.complete j1170 247 p1170 :=
+  standalone (s := c1170) (by decide +kernel)
+private theorem gj1170 : test .joint ⟨1,1,1,2⟩ j1170 :=
+  from_curve oj1170 poly1170 (by decide +kernel)
+private def cf1170 : Patch := ⟨84,245,2,[]⟩
+private theorem of1170 : Curve.complete f1170 329 p1170 :=
+  transfer_sound (w := cf1170) oj1170 (by decide +kernel)
+private theorem gf1170 : test .full ⟨1,1,1,2⟩ f1170 :=
+  from_curve of1170 poly1170 (by decide +kernel)
+private def cw1170 : Splits := []
+private theorem ow1170 : Curve.complete w1170 1 p1170 :=
+  standalone (s := cw1170) (by decide +kernel)
+private theorem gw1170 : test .weak ⟨1,1,1,2⟩ w1170 :=
+  from_curve ow1170 poly1170 (by decide +kernel)
+
+theorem g1170 : ∀ m, allowed m ⟨1,1,1,2⟩ → test m ⟨1,1,1,2⟩ (select m (Scalar.Kind.key ⟨1,1,1,2⟩))
+  | .joint, _ => gj1170
+  | .full, _ => gf1170
+  | .strong, _ => gf1170
+  | .weak, _ => gw1170
+
+private def p1186 : Curve.Power := ⟨1813381161409770543946379163878167817588949977699669043660697142034432000000,0x800000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000005eeb10f89334528f25e681c1af805dd81c4d72800000000000000000007ffffffffffffffffff0491a2c9d1a82014578753927a214b1f5de625ce98000000000000000000080000000000000011cf22083aa4a1773d705f08b97abfc922b3417230f89b5f9b367563c45c888e37ffffffffffff4cdeff9883d1103694b1b88377652078f83f8911e79388c01c98d3bdbe15fd84c0080000000004379fd2c1ac4534cb1daf3f960ca92cc900919d93df0814213b4261fd13bd0563000007fffffff0c3df2f2469b47362b7dbf5dccde41740781f030f883cb82a976bd850ccef6d1c0000000800001e8d715953681cc3d013589a56022c5e40972529adf949a4fb33044908f43471e00000000007ffe5c0c8979b65d8a8fd8ad27754fcd876b11753c55a40cf6400296eca13a88c302000000000000⟩
+private theorem poly1186 : (p1186).test ⟨1,1,2,2⟩ 292 = true := by decide +kernel
+private def c1186 : Splits := []
+private theorem oj1186 : Curve.complete j1186 255 p1186 :=
+  standalone (s := c1186) (by decide +kernel)
+private theorem gj1186 : test .joint ⟨1,1,2,2⟩ j1186 :=
+  from_curve oj1186 poly1186 (by decide +kernel)
+private def cf1186 : Patch := ⟨76,253,2,[]⟩
+private theorem of1186 : Curve.complete f1186 329 p1186 :=
+  transfer_sound (w := cf1186) oj1186 (by decide +kernel)
+private theorem gf1186 : test .full ⟨1,1,2,2⟩ f1186 :=
+  from_curve of1186 poly1186 (by decide +kernel)
+private def cw1186 : Splits := []
+private theorem ow1186 : Curve.complete w1186 1 p1186 :=
+  standalone (s := cw1186) (by decide +kernel)
+private theorem gw1186 : test .weak ⟨1,1,2,2⟩ w1186 :=
+  from_curve ow1186 poly1186 (by decide +kernel)
+
+theorem g1186 : ∀ m, allowed m ⟨1,1,2,2⟩ → test m ⟨1,1,2,2⟩ (select m (Scalar.Kind.key ⟨1,1,2,2⟩))
+  | .joint, _ => gj1186
+  | .full, _ => gf1186
+  | .strong, _ => gf1186
+  | .weak, _ => gw1186
+
+private def p1202 : Curve.Power := ⟨14507049291278164351571033311025342540711599821597352349285577136275456000000,0x80000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000002aed59b187a195648b0d14ff31b8c43d31a8e57000000000000000000007fffffffffffffffff8db50a7f41c5e7894575410e1c5c8fdad3b0c8dc680000000000000000000080000000000000082259b44d711a5ebfb697296bb48d417c5849622e758a9b30caa430cb2f1623677fffffffffffadd3fb2717904672de30e3e408a1f0e941a34ddae2225884028a2bea6fd7101c40008000000001f125f8bb6ee373293973c7949fa1c956305ded14ee1156818c4facde81fe6e1c0000007ffffff8f65e40f1e69a9378d0711daf546dbbb45b0157d67760b4bd915cb9ce61bc65e20000000080000e25b38d61a7903a04c82ed8c7c8d7be18cc5a56a813ba40a45151fd0e78bf7dd000000000007ff3d4077c8c00cc4ea9f16b5c91528091b3899d3cd816257d0d028e4077b23e51b0000000000000⟩
+private theorem poly1202 : (p1202).test ⟨1,1,3,2⟩ 292 = true := by decide +kernel
+private def c1202 : Splits := [(124,[1726, 1730, 1737])]
+private theorem oj1202 : Curve.complete j1202 212 p1202 :=
+  standalone (s := c1202) (by decide +kernel)
+private theorem gj1202 : test .joint ⟨1,1,3,2⟩ j1202 :=
+  from_curve oj1202 poly1202 (by decide +kernel)
+private def cf1202 : Patch := ⟨73,210,2,[(0,[1519, 1524])]⟩
+private theorem of1202 : Curve.complete f1202 283 p1202 :=
+  transfer_sound (w := cf1202) oj1202 (by decide +kernel)
+private theorem gf1202 : test .full ⟨1,1,3,2⟩ f1202 :=
+  from_curve of1202 poly1202 (by decide +kernel)
+private def cw1202 : Splits := []
+private theorem ow1202 : Curve.complete w1202 1 p1202 :=
+  standalone (s := cw1202) (by decide +kernel)
+private theorem gw1202 : test .weak ⟨1,1,3,2⟩ w1202 :=
+  from_curve ow1202 poly1202 (by decide +kernel)
+
+theorem g1202 : ∀ m, allowed m ⟨1,1,3,2⟩ → test m ⟨1,1,3,2⟩ (select m (Scalar.Kind.key ⟨1,1,3,2⟩))
+  | .joint, _ => gj1202
+  | .full, _ => gf1202
+  | .strong, _ => gf1202
+  | .weak, _ => gw1202
+
+private def p1218 : Curve.Power := ⟨4835683097092721450523677770341780846903866607199117449761859045425152000000,0x80000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000ccc63a241e30080810cf85f2e90732f71b905e000000000000000000007fffffffffffffffffddb5c13333929502ca62481ba93828b752cf7f9b2c00000000000000000000800000000000000274b9fe9742a0cc04cb7f062172ce7715a808b19380f8de6598e165990fb20bcd7fffffffffffe70821501d44d439907981447e579fd73be4634d1d0f6381562e0ea37a9d055ec0008000000000980124249780a95004bb717c7fb77231280a0cba176d88432ec5399f80aa24b40000007ffffffdd5d703a378d2b41091c1e8c765a6bbbe6dc4a6b3da3766d51b1ee89a209421f600000000800004603df3b1decca3f9ce8732e6cbda38e3845783db9a9c9ebd9070a9af7d9529f000000000007ffc374dc39815c2dccad5de88084cc1e101b5414c02386b6028a10f6ad290bf7090000000000000⟩
+private theorem poly1218 : (p1218).test ⟨1,1,4,2⟩ 292 = true := by decide +kernel
+private def c1218 : Splits := []
+private theorem oj1218 : Curve.complete j1218 4 p1218 :=
+  standalone (s := c1218) (by decide +kernel)
+private theorem gj1218 : test .joint ⟨1,1,4,2⟩ j1218 :=
+  from_curve oj1218 poly1218 (by decide +kernel)
+private def cf1218 : Patch := ⟨8,2,2,[]⟩
+private theorem of1218 : Curve.complete f1218 10 p1218 :=
+  transfer_sound (w := cf1218) oj1218 (by decide +kernel)
+private theorem gf1218 : test .full ⟨1,1,4,2⟩ f1218 :=
+  from_curve of1218 poly1218 (by decide +kernel)
+private def cw1218 : Splits := []
+private theorem ow1218 : Curve.complete w1218 1 p1218 :=
+  standalone (s := cw1218) (by decide +kernel)
+private theorem gw1218 : test .weak ⟨1,1,4,2⟩ w1218 :=
+  from_curve ow1218 poly1218 (by decide +kernel)
+
+theorem g1218 : ∀ m, allowed m ⟨1,1,4,2⟩ → test m ⟨1,1,4,2⟩ (select m (Scalar.Kind.key ⟨1,1,4,2⟩))
+  | .joint, _ => gj1218
+  | .full, _ => gf1218
+  | .strong, _ => gf1218
+  | .weak, _ => gw1218
+
+private def p1234 : Curve.Power := ⟨14507049291278164351571033311025342540711599821597352349285577136275456000000,0x800000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000021dcfc1c03b06d9e7b40bd3be5a9eedf78ad3dd000000000000000000007fffffffffffffffffa48d7cb3f3a9968778d86f97daf464711d2c34c6a00000000000000000000080000000000000069a02433e1eaa695d0e62fb5cfc49890597eac746904a9b30caa430cb2f1623677fffffffffffbc5cccb9980cb2e684a823b6ed6bce2225b705f3cc39fc84028a2bea6fd7101c400080000000019ee0e0201e2084b6e2f0e1565eaae3d0bfde5f479e7fdb118c4facde81fe6e1c0000007ffffffa0cabd4e2ee55a4ea9a1a56fd0d7aaac2379a9060a5ebb441115cb9ce61bc65e20000000080000c1bc028c9913b9dd60efc58a0fe45973c4db2c07d8bf177cd1151fd0e78bf7dd000000000007ff577cb190481c4de1711cbd3a07a0ab456b5ea8b353c5ec3e6c3ce4077b23e51b0000000000000⟩
+private theorem poly1234 : (p1234).test ⟨1,1,5,2⟩ 292 = true := by decide +kernel
+private def c1234 : Splits := []
+private theorem oj1234 : Curve.complete j1234 1 p1234 :=
+  standalone (s := c1234) (by decide +kernel)
+private theorem gj1234 : test .joint ⟨1,1,5,2⟩ j1234 :=
+  from_curve oj1234 poly1234 (by decide +kernel)
+private def cf1234 : Splits := []
+private theorem of1234 : Curve.complete f1234 1 p1234 :=
+  standalone (s := cf1234) (by decide +kernel)
+private theorem gf1234 : test .full ⟨1,1,5,2⟩ f1234 :=
+  from_curve of1234 poly1234 (by decide +kernel)
+private def cw1234 : Splits := [(76,[1460, 1477])]
+private theorem ow1234 : Curve.complete w1234 77 p1234 :=
+  standalone (s := cw1234) (by decide +kernel)
+private theorem gw1234 : test .weak ⟨1,1,5,2⟩ w1234 :=
+  from_curve ow1234 poly1234 (by decide +kernel)
+
+theorem g1234 : ∀ m, allowed m ⟨1,1,5,2⟩ → test m ⟨1,1,5,2⟩ (select m (Scalar.Kind.key ⟨1,1,5,2⟩))
+  | .joint, _ => gj1234
+  | .full, _ => gf1234
+  | .strong, _ => gf1234
+  | .weak, _ => gw1234
+
+private def p1250 : Curve.Power := ⟨14507049291278164351571033311025342540711599821597352349285577136275456000000,0x80000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000001d54cd5141b7d9bb735a915a3fa284309c2f6a0000000000000000000007fffffffffffffffffaff9b5ce4c9b6e06928a06dcba404ebc41e9eabbbc000000000000000000008000000000000005d5d68ab675726eabba48e455a027acca37bb79d29daa9b30caa430cb2f1623677fffffffffffc3a13582d84ae92057e3c3a05fd0bcbe97c0e2004145ce84028a2bea6fd7101c4000800000000175be53d275bf0d7db7af6e373e2f710e079e9860f6b71d598c4facde81fe6e1c0000007ffffffa97d29edb72332da37eeef3a3ea01224925e72ca5bd313402d15cb9ce61bc65e20000000080000b16c6767d86114fbeb263188d98fc83ce0e5ef568480d13617151fd0e78bf7dd000000000007ff649ace740c24125cda1fc0f280dcfc5a84c113263cf7b6753a46e4077b23e51b0000000000000⟩
+private theorem poly1250 : (p1250).test ⟨1,1,6,2⟩ 292 = true := by decide +kernel
+private def c1250 : Splits := []
+private theorem oj1250 : Curve.complete j1250 1 p1250 :=
+  standalone (s := c1250) (by decide +kernel)
+private theorem gj1250 : test .joint ⟨1,1,6,2⟩ j1250 :=
+  from_curve oj1250 poly1250 (by decide +kernel)
+private def cf1250 : Splits := []
+private theorem of1250 : Curve.complete f1250 1 p1250 :=
+  standalone (s := cf1250) (by decide +kernel)
+private theorem gf1250 : test .full ⟨1,1,6,2⟩ f1250 :=
+  from_curve of1250 poly1250 (by decide +kernel)
+private def cw1250 : Splits := []
+private theorem ow1250 : Curve.complete w1250 93 p1250 :=
+  standalone (s := cw1250) (by decide +kernel)
+private theorem gw1250 : test .weak ⟨1,1,6,2⟩ w1250 :=
+  from_curve ow1250 poly1250 (by decide +kernel)
+
+theorem g1250 : ∀ m, allowed m ⟨1,1,6,2⟩ → test m ⟨1,1,6,2⟩ (select m (Scalar.Kind.key ⟨1,1,6,2⟩))
+  | .joint, _ => gj1250
+  | .full, _ => gf1250
+  | .strong, _ => gf1250
+  | .weak, _ => gw1250
+
+end T22.Rank.Direct.Second

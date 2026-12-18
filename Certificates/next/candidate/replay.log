@@ -1,7 +1,0 @@
-PASS  Delaunay face cuts and separable rim-price bound
-degree 10 blocks 858 moments 22508 bound_floor_16 1852964017714770072 residual_loss_ceil_16 419136754520
-PASS strict energy exclusion for first weak orbit (1, 14)
-degree 8 blocks 819 moments 12493 bound_floor_16 1852878042158139328 residual_loss_ceil_16 7353813888
-PASS strict energy exclusion for first weak orbit (0, 2)
-degree 6 blocks 787 moments 5948 bound_floor_16 1852971940744537429 residual_loss_ceil_16 214639589074
-PASS strict energy exclusion for first weak orbit (1, 20)

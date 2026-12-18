@@ -1,6 +1,0 @@
-Weak plans 160 by automorphism count {24: 1, 4: 4, 3: 1, 2: 45, 1: 109}
-Initial profiles {'orbit-1-D12': 1, '8:blend': 4, '6:focus': 46, '6:focus@12': 52, '6:focus@14': 19, '6:focus@11': 4, '6:focus@15': 20, '6:focus@13': 12, '6:focus@10': 2}
-Model for first proposals only, assuming one full core per worker
-CPU seconds 147165 worker count 10 estimated wall hours 4.09
-Approximately 62.5 GiB total address cap for weak worker children.
-Reserve additional space for the OS, file cache and a separate strong worker.

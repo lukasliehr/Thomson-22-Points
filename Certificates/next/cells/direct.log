@@ -1,6 +1,0 @@
-PASS input 361 excluded 156 unresolved 205
-energy leaves 1085 infeasible leaves 0 minimum energy 407451601717171/2199023255552
-edge-status splits 927 nonedge interval splits 2
-a355b3203daaa0b148fdcc2c5ec7e36dc6e389b0c5d258968534344503b28d01 witness.xz
-165c012cfb71b147cca2480dd94cd91ac94e1381a24d2ebb66e399f0ced1467c open.g6
-6b4224c53f7993f91db53f905523e2cb35c0bfbcfe9d877bfbc2a66712ec9d78 left.txt

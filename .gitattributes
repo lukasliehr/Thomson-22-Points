@@ -1,17 +1,4 @@
-* text=auto eol=lf
-*.g6 binary
-*.qx binary
-*.xz binary
-*.gz binary
-*.log -text
-*.txt -text
-*.json -text
-*.tsv -text
-*.sha256 -text
+# Every file is stored and checked out byte for byte: Certificates/MANIFEST.sha256 binds the Lean modules by their bytes.
+* -text
 *.pdf binary
-*.svg text eol=lf
-*.tex text eol=lf
-*.out -text
-*.fit -text
-*.check -text
-*.export -text
+*.xz binary -delta

@@ -1,8 +1,0 @@
-PASS  Delaunay face cuts and separable rim-price bound
-degree 4 blocks 11821 moments 33562 bound_floor_16 1852878573762790740 residual_loss_ceil_16 2169575555980
-also covers the empty weak set, floor_16 1852878573705894377
-PASS row 5997 group 2
-PASS  Delaunay face cuts and separable rim-price bound
-degree 4 blocks 11482 moments 32924 bound_floor_16 1852876201003772003 residual_loss_ceil_16 9538249494173
-also covers the empty weak set, floor_16 1852876200954136188
-PASS row 10154 group 2

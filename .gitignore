@@ -1,29 +1,21 @@
+# Lean build output and downloaded dependencies
+.lake/
+
+# LaTeX build output
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Local files
 __pycache__/
-*.py[cod]
-*.so
-*.o
-*.a
-*.np[yz]
-*.bin
-.venv/
+*.pyc
 .DS_Store
-/AnalyticArguments/*.aux
-/AnalyticArguments/*.log
-/AnalyticArguments/*.out
-/AnalyticArguments/*.toc
-/AnalyticArguments/*.synctex.gz
-/AnalyticArguments/*.fls
-/AnalyticArguments/*.fdb_latexmk
-/Certificates/scratch/
-/Certificates/runs/
-/Certificates/next/global/bern
-/Certificates/next/global/poly.json
-/Certificates/next/global/runs/
-/Certificates/next/charts/runs/
-/Certificates/next/cells/slices.xz
-/Certificates/next/cells/witness.xz
-/Certificates/next/cells/witness2.xz
-/Certificates/maps/plantri58/
-/Certificates/maps/screened
-/Certificates/maps/pool*.g6
-/Certificates/maps/pool*.log
+
+# The data modules of the certificates are unpacked from Certificates/**/*.lean.xz into
+# LeanCode/T22 by Certificates/unpack.py. The file LeanCode/T22/.gitignore lists them.

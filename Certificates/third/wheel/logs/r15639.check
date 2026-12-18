@@ -1,5 +1,0 @@
-1872492 bytes
-PASS  Delaunay face cuts and separable rim-price bound
-degree 6 blocks 8338 moments 56887 bound_floor_16 1852883229954668457 residual_loss_ceil_16 3796680728
-also covers the empty weak set, floor_16 1852883229855298307
-PASS row 15639 group 2

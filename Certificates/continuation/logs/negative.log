@@ -1,9 +1,0 @@
-PASS rejected out-of-order contact proof
-PASS rejected energy floor missing required contacts
-PASS rejected damaged factor payload
-PASS rejected invalid count price
-PASS rejected invalid count min
-PASS rejected invalid count set
-PASS  Delaunay face cuts and separable rim-price bound
-degree 4 blocks 4590 moments 14017 bound_floor_16 1847025663504697129 residual_loss_ceil_16 5476953752440217
-PASS rejected zeroed price with recomputed digest

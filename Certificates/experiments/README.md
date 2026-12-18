@@ -1,3 +1,0 @@
-These are optional, exploratory source snapshots. They are outside the replay archive. Some early launchers use working directories specific to the Worldstream search and some tests did not produce strong enough inequalities. The proof inputs and operative instructions are in the parent directory.
-
-The uncharged-pole discovery used the files in `hole-search` together with the one-pole search code. Compile the numerical kernel in an isolated Worldstream directory with the flags in `start.sh`. The successful invocation was `python -B ghost.py .817 9 10 29 p817`, followed by `python -B export.py p817.npz p817.json`. The exported file must be rechecked by the exact pole script. No discovery result is used without a separate arithmetic check.
